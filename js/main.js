@@ -408,7 +408,7 @@
             <div class="credit-role">${c.role}</div>
             <div class="credit-name">${c.name}</div>
           </div>`).join('');
-        html += row('Credits', `<div class="overlay-credits-grid">${grid}</div>`);
+        html += row('Credits', `<div class="overlay-credits-list">${grid}</div>`);
       }
 
       if (d.stills) {

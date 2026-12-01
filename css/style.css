@@ -854,30 +854,36 @@ a    { color: inherit; text-decoration: none; }
 .overlay-page-link:hover { opacity: 0.5; }
 
 /* Credits multi-column grid */
-.overlay-credits-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(16px, 2vw, 28px) clamp(20px, 3vw, 48px);
+.overlay-credits-list {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
 }
 
 .credit-item {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+  display: table-row;
 }
 
 .credit-role {
+  display: table-cell;
   font-family: var(--sans);
   font-size: 0.68rem;
   font-weight: 300;
   color: var(--muted);
+  white-space: nowrap;
+  padding-right: clamp(20px, 4vw, 56px);
+  padding-bottom: 10px;
+  vertical-align: top;
 }
 
 .credit-name {
+  display: table-cell;
   font-family: var(--sans);
   font-size: 0.78rem;
   font-weight: 400;
   color: var(--fg);
+  padding-bottom: 10px;
+  vertical-align: top;
 }
 
 /* Bottom padding on overlay page */
@@ -990,8 +996,6 @@ a    { color: inherit; text-decoration: none; }
   }
   .overlay-row-content { font-size: 0.78rem; }
 
-  /* Credits 2-col on tablet */
-  .overlay-credits-grid { grid-template-columns: repeat(2, 1fr); }
 
   /* Overlay — revert to block scroll, hide sidebar on mobile */
   .overlay { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -1021,8 +1025,6 @@ a    { color: inherit; text-decoration: none; }
   .project-grid { gap: 8px; }
   .card-title   { font-size: 0.7rem; }
 
-  /* Credits 1-col */
-  .overlay-credits-grid { grid-template-columns: 1fr; }
 
   /* About */
   .about-bio { font-size: 0.88rem; }
