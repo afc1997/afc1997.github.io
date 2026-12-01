@@ -17,6 +17,7 @@
     initNav();
     initFilter();
     initOverlay();
+    initHashOpen();   // before ScrollReveal so GSAP hasn't hidden the cards yet
     initEntrance();
     initScrollReveal();
     initPressToggle();
@@ -410,6 +411,17 @@
         html += row('Credits', `<div class="overlay-credits-grid">${grid}</div>`);
       }
 
+      if (d.stills) {
+        const imgs = d.stills.split('|').filter(Boolean).map(src =>
+          `<img src="${src.trim()}" alt="" class="overlay-still" loading="lazy">`
+        ).join('');
+        html += row('Stills', `<div class="overlay-stills">${imgs}</div>`);
+      }
+
+      if (d.page) {
+        html += row('', `<a href="${d.page}" class="overlay-page-link">View Pitch Book →</a>`);
+      }
+
       return html;
     }
 
@@ -530,6 +542,21 @@
 
     slider.addEventListener('input', () => applySize(+slider.value));
     applySize(+slider.value);
+  }
+
+  function initHashOpen() {
+    const hash = window.location.hash.replace('#', '').toLowerCase();
+    if (!hash) return;
+    const card = $$('.project-card').find(c =>
+      (c.dataset.slug || '').toLowerCase() === hash ||
+      (c.dataset.title || '').toLowerCase() === hash
+    );
+    if (!card) return;
+    requestAnimationFrame(() => {
+      card.scrollIntoView({ block: 'center', behavior: 'instant' });
+      card.click();
+      window.history.replaceState(null, '', window.location.pathname);
+    });
   }
 
   if (document.readyState === 'loading') {
