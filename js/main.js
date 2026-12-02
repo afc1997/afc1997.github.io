@@ -24,6 +24,7 @@
     initHoverVideo();
     initResponsiveImages();
     initSizeSlider();
+    initLightbox();
   }
 
   /* ── Page entrance ───────────────────────────────────── */
@@ -412,10 +413,11 @@
       }
 
       if (d.stills) {
-        const imgs = d.stills.split('|').filter(Boolean).map(src =>
-          `<img src="${src.trim()}" alt="" class="overlay-still" loading="lazy">`
+        const srcs = d.stills.split('|').filter(Boolean);
+        const imgs = srcs.map((src, i) =>
+          `<img src="${src.trim()}" alt="" class="overlay-still" loading="lazy" data-lightbox-index="${i}">`
         ).join('');
-        html += row('Stills', `<div class="overlay-stills">${imgs}</div>`);
+        html += row('Stills', `<div class="overlay-stills" data-lightbox-srcs="${srcs.map(s => s.trim()).join('|')}">${imgs}</div>`);
       }
 
       if (d.page) {
@@ -556,6 +558,69 @@
       card.scrollIntoView({ block: 'center', behavior: 'instant' });
       card.click();
       window.history.replaceState(null, '', window.location.pathname);
+    });
+  }
+
+  /* ── Lightbox ─────────────────────────────────────────── */
+  function initLightbox() {
+    const lb      = $('#lightbox');
+    const lbImg   = $('#lightbox-img');
+    const lbClose = $('#lightbox-close');
+    const lbPrev  = $('#lightbox-prev');
+    const lbNext  = $('#lightbox-next');
+    const lbCount = $('#lightbox-counter');
+    if (!lb) return;
+
+    let srcs = [];
+    let idx  = 0;
+
+    function show(sources, i) {
+      srcs = sources;
+      idx  = i;
+      lbImg.src = srcs[idx];
+      lbCount.textContent = `${idx + 1} / ${srcs.length}`;
+      lbPrev.hidden = srcs.length < 2;
+      lbNext.hidden = srcs.length < 2;
+      lb.classList.add('is-open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      lb.classList.remove('is-open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function step(dir) {
+      idx = (idx + dir + srcs.length) % srcs.length;
+      lbImg.src = srcs[idx];
+      lbCount.textContent = `${idx + 1} / ${srcs.length}`;
+    }
+
+    // Delegate click on any overlay-still, now or in future
+    document.addEventListener('click', e => {
+      const still = e.target.closest('.overlay-still');
+      if (!still) return;
+      const container = still.closest('[data-lightbox-srcs]');
+      const sources = container ? container.dataset.lightboxSrcs.split('|') : [still.src];
+      const i = parseInt(still.dataset.lightboxIndex || '0', 10);
+      show(sources, i);
+    });
+
+    lbClose.addEventListener('click', close);
+    lbPrev.addEventListener('click', () => step(-1));
+    lbNext.addEventListener('click', () => step(1));
+
+    lb.addEventListener('click', e => {
+      if (e.target === lb) close();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft')  step(-1);
+      if (e.key === 'ArrowRight') step(1);
     });
   }
 
