@@ -83,7 +83,16 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 /* audio / visual references */
 .sound-bg{position:absolute;left:50%;top:0;width:50%;height:100%;background:#000}
 .player{position:absolute;left:50%;width:50%;aspect-ratio:426/240;background:#000;z-index:2;overflow:hidden}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.player .ui{position:absolute;inset:0;z-index:3;cursor:pointer}
+.player .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 1cqw/1 var(--sans);color:#fff;padding:.75cqw 1.3cqw;border:1px solid rgba(255,255,255,.8);border-radius:99px;background:rgba(0,0,0,.15);backdrop-filter:blur(4px);transition:opacity .3s}
+.player.playing .big{opacity:0}
+.player .ctl{position:absolute;left:1.6cqw;right:1.6cqw;bottom:1.2cqw;display:flex;align-items:center;gap:1cqw;font:400 .78cqw/1 var(--sans);color:#fff;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s}
+.player:hover .ctl,.player.playing .ctl{opacity:1}
+.player.playing:not(:hover) .ctl{opacity:0}
+.player .bar{flex:1;height:1.4cqw;display:flex;align-items:center;cursor:pointer}
+.player .bar span{position:relative;display:block;width:100%;height:1px;background:rgba(255,255,255,.35)}
+.player .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff}
 .player.zoom iframe{transform:scale(1.13)}
 .facade{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
 .facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .3s}
@@ -126,7 +135,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
   <div class="pane l">
     <div class="mega sec" style="font-size:8.6cqw;line-height:.9">Hello</div>
     <div class="body" style="left:3cqw;top:36%;width:80%">
-      <p>There’s nothing we love more than the opportunity to build worlds through imagery. Using texture, movement, color, and sound to create something immersive and visually distinctive. This film excites us because it gives us the perfect playground to explore that exact sensibility.</p>
+      <p>There’s nothing we love more than the opportunity to build worlds through imagery. Using texture, movement, and sound to create something immersive and visually distinctive. This film excites us because it gives us the perfect playground to explore that exact sensibility.</p>
       <p>The Tumble Vintage Collection brings together the richness of traditional craftsmanship and the precision of modern innovation. The world we aim to create will reflect this relationship, combining a luxurious fashion language with the authenticity of the real world craft and care that these artisans put in everyday.</p>
     </div>
   </div>
@@ -143,71 +152,18 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 </div></section>
 
 <!-- 05 APPROACH — split, stacked right: old / new -->
-<section class="slide ir"><div class="stage">
+<section class="slide il"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Approach</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <div class="pane l">
+  <div class="pane r">
     <div class="mega sec" style="font-size:8.6cqw;line-height:.9">Approach</div>
-    <div class="body" style="left:3cqw;top:36%;width:80%">
+    <div class="body" style="left:3cqw;top:34%;width:80%">
       <p>Our film will immerse the viewer in a world where traditional craftsmanship and modern technology coexist.</p>
-      <p>Authenticity is key. Our casting should feel connected to the craft, potentially incorporating real rug makers and capturing their actual processes.</p>
-      <p>We'll look for visual parallels between these two worlds: the movement of a hand mirrored by a laser, or the precision of a stitching machine echoed by a traditional weaving tool. These connections will inform the visual language of the entire film.</p>
+      <p>Authenticity is key to this. Our casting should feel connected to the craft itself, potentially incorporating real rug makers and capturing their actual processes.</p>
+      <p>The goal of this film will be to move almost like a visual dance, moving between the worlds of the old and the new, and finding the visual parallels between the two: the movement of a hand mirrored by a laser, or the precision of a stitching machine echoed by a craftsmanship of the traditional weaving tool. These connections will be our central thesis and will be told through the relationship created by the visuals.</p>
     </div>
   </div>
   <figure class="f" data-m="044" data-c="Old" style="left:50%;top:0;width:50%;height:50%"></figure>
   <figure class="f" data-m="039" data-c="New" style="left:50%;top:50%;width:50%;height:50%"></figure>
-</div></section>
-
-<!-- LIMITATIONS — split, image right -->
-<section class="slide ir"><div class="stage">
-  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Working within limitations</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <div class="pane l">
-    <div class="mega sec" style="font-size:6.4cqw;line-height:.9">Working within<br>limitations</div>
-    <div class="body" style="left:3cqw;top:42%;width:80%">
-      <p>Creating entirely new worlds is expensive. Rather than building environments from scratch, we propose finding existing locations that naturally contain the world we're looking for, using minimal set dressing to bring them together.</p>
-      <p>The script is a creative blueprint, not a rigid checklist. We'll remain flexible, adapting individual moments to the machinery, spaces, and resources available in our chosen location. If one element isn't achievable, we'll find another way to communicate the same idea without compromising the film's visual ambition.</p>
-    </div>
-  </div>
-  <figure class="f" data-m="040" style="left:50%;top:0;width:50%;height:100%"></figure>
-</div></section>
-
-<!-- 19 CAMERA — split, image right -->
-<section class="slide ir"><div class="stage">
-  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Cinematography</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <div class="pane l">
-    <div class="mega sec" style="font-size:5.6cqw;line-height:.9">Cinematography</div>
-    <div class="body" style="left:3cqw;top:36%;width:80%">
-      <p>Our cinematography will combine modern technology with the character of vintage glass. Shooting on the ARRI 35, we'll use its high-speed capabilities, including 600fps, alongside vintage lenses to create a distinctive visual texture.</p>
-      <p>The camera should remain close to the materials, making the fibers, threads, and dyes central to the film. We'll emphasize the contrast between the vibrant colors of traditional rug making and the cooler tones of modern machinery, bringing everything together through the final grade.</p>
-    </div>
-  </div>
-  <figure class="f" data-m="080" style="left:50%;top:0;width:50%;height:100%"></figure>
-</div></section>
-
-<!-- MOODBOARD — full bleed 3×3 -->
-<section class="slide full"><div class="stage">
-  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Moodboard</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <figure class="f mb" data-m="020" style="left:0.000%;top:0%;width:33.334%;height:50%"></figure>
-  <figure class="f mb" data-m="084" style="left:33.333%;top:0%;width:33.334%;height:50%"></figure>
-  <figure class="f mb" data-m="102" style="left:66.667%;top:0%;width:33.334%;height:50%"></figure>
-  <figure class="f mb" data-m="027" style="left:0.000%;top:50%;width:33.334%;height:50%"></figure>
-  <figure class="f mb" data-m="126" style="left:33.333%;top:50%;width:33.334%;height:50%"></figure>
-  <figure class="f mb" data-m="112" style="left:66.667%;top:50%;width:33.334%;height:50%"></figure>
-</div></section>
-
-<!-- 20 PRODUCTION DESIGN & PALETTE — split, images left -->
-<section class="slide il"><div class="stage">
-  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Production Design</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <figure class="f" data-m="035" style="left:0;top:0;width:50%;height:60%"></figure>
-  <figure class="f" data-m="007" style="left:0;top:60%;width:25%;height:40%"></figure>
-  <figure class="f" data-m="066" style="left:25%;top:60%;width:25%;height:40%"></figure>
-  <div class="pane r">
-    <div class="mega sec" style="font-size:6.4cqw;line-height:.9">Production<br>design</div>
-    <div class="body" style="left:3cqw;top:40%;width:80%">
-      <p>Our environments should feel authentic and lived-in. Textured walls, worn surfaces, and spaces that carry the marks of time will provide a natural backdrop for the rugs and their processes.</p>
-      <p>We'll introduce modern elements through stainless steel, industrial machinery, and cooler tones, contrasting them with the warmer yellows, reds, and traditional dyes associated with rug making.</p>
-      <p>Whenever possible, we'll prioritize existing locations over constructed sets. This gives us a more authentic environment while allowing the budget to be spent where it matters most.</p>
-    </div>
-  </div>
 </div></section>
 
 <!-- 06 SCRIPT — full bleed -->
@@ -336,6 +292,60 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
   <div class="mega white" style="position:absolute;left:2.3cqw;bottom:2cqw;font-size:12cqw;z-index:4">It's perfect.</div>
 </div></section>
 
+<!-- LIMITATIONS — split, image right -->
+<section class="slide ir"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Working within limitations</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="pane l">
+    <div class="mega sec" style="font-size:6.4cqw;line-height:.9">Working within<br>limitations</div>
+    <div class="body" style="left:3cqw;top:42%;width:80%">
+      <p>Creating entirely new worlds is expensive. Rather than building environments from scratch, we propose finding existing locations that naturally contain the world we're looking for, using minimal set dressing to bring them together.</p>
+      <p>The script is simply a creative blueprint, not a rigid checklist. With the limitations we have we must remain flexible, able to adapt individual moments to the machinery, spaces, and resources available in our chosen location. If one element isn't achievable, we'll find another way to communicate the same idea without compromising any of the film's visual ambition.</p>
+    </div>
+  </div>
+  <figure class="f" data-m="040" style="left:50%;top:0;width:50%;height:100%"></figure>
+</div></section>
+
+<!-- 19 CAMERA — split, image right -->
+<section class="slide il"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Cinematography</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="pane r">
+    <div class="mega sec" style="font-size:5.6cqw;line-height:.9">Cinematography</div>
+    <div class="body" style="left:3cqw;top:32%;width:80%">
+      <p>Our cinematography will combine modern sensor technology with the character of vintage lenses. Shooting on the ARRI 35, we'll use its high-speed capabilities, including 600fps slow motion capabilities, alongside vintage lenses to create a distinctive visual texture.</p>
+      <p>We'd also love to incorporate a water tank setup to capture the dyes as they disperse through water in extreme slow motion. This will give us an opportunity to explore the movement, color, and organic textures of the materials in a more abstract way that can carry us from one space to the next.</p>
+      <p>The camera should remain close to the materials, making the fibers, threads, and dyes central to the film. We'll emphasize the contrast between the vibrant colors of traditional rug making and the cooler tones of modern machinery, bringing everything together through the final grade.</p>
+    </div>
+  </div>
+  <figure class="f" data-m="080" style="left:0%;top:0;width:50%;height:100%"></figure>
+</div></section>
+
+<!-- MOODBOARD — full bleed 3×3 -->
+<section class="slide full"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Moodboard</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f mb" data-m="020" style="left:0.000%;top:0%;width:33.334%;height:50%"></figure>
+  <figure class="f mb" data-m="084" style="left:33.333%;top:0%;width:33.334%;height:50%"></figure>
+  <figure class="f mb" data-m="102" style="left:66.667%;top:0%;width:33.334%;height:50%"></figure>
+  <figure class="f mb" data-m="027" style="left:0.000%;top:50%;width:33.334%;height:50%"></figure>
+  <figure class="f mb" data-m="126" style="left:33.333%;top:50%;width:33.334%;height:50%"></figure>
+  <figure class="f mb" data-m="112" style="left:66.667%;top:50%;width:33.334%;height:50%"></figure>
+</div></section>
+
+<!-- 20 PRODUCTION DESIGN & PALETTE — split, images left -->
+<section class="slide ir"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Production Design</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="035" style="left:0;top:0;width:50%;height:60%"></figure>
+  <figure class="f" data-m="007" style="left:0;top:60%;width:25%;height:40%"></figure>
+  <figure class="f" data-m="066" style="left:75%;top:60%;width:25%;height:40%"></figure>
+  <div class="pane l">
+    <div class="mega sec" style="font-size:6.4cqw;line-height:.9">Production<br>design</div>
+    <div class="body" style="left:3cqw;top:40%;width:80%">
+      <p>Our environments should feel authentic and lived-in. Textured walls, worn surfaces, and spaces that carry the marks of time will provide a natural backdrop for the rugs and their processes.</p>
+      <p>We'll introduce modern elements through stainless steel, industrial machinery, and cooler tones, contrasting them with the warmer yellows, reds, and traditional dyes associated with rug making.</p>
+      <p>Whenever possible, we'll prioritize existing locations over constructed sets. This gives us a more authentic environment while allowing the budget to be spent where it matters most.</p>
+    </div>
+  </div>
+</div></section>
+
 <!-- 22 EDIT — split, stacked left -->
 <section class="slide il"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Edit</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
@@ -421,15 +431,40 @@ function show(i, instant) {
   history.replaceState(null, "", `${location.search}#${i + 1}`);
 }
 const players = [...document.querySelectorAll(".player[data-vimeo]")];
+let vimeoApi = null;
+const loadVimeo = () => vimeoApi || (vimeoApi = new Promise(res => {
+  const t = document.createElement("script"); t.src = "https://player.vimeo.com/api/player.js"; t.onload = res; document.head.appendChild(t);
+}));
+const mmss = x => `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
+function mountPlayer(p) {
+  const f = document.createElement("iframe");
+  f.src = `https://player.vimeo.com/video/${p.dataset.vimeo}?controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&autopause=1&playsinline=1`;
+  f.allow = "autoplay; fullscreen; picture-in-picture";
+  const ui = document.createElement("div"); ui.className = "ui";
+  ui.innerHTML = '<span class="big">Play</span><div class="ctl"><span class="pp">Play</span><div class="bar"><span><i></i></span></div><span class="t">00:00</span></div>';
+  p.append(f, ui);
+  loadVimeo().then(() => {
+    if (!f.isConnected) return;
+    const v = p._v = new Vimeo.Player(f);
+    const pp = ui.querySelector(".pp"), t = ui.querySelector(".t"), fill = ui.querySelector(".bar i");
+    v.getDuration().then(d => { t.textContent = mmss(d); });
+    v.on("play", () => { p.classList.add("playing"); pp.textContent = "Pause"; });
+    v.on("pause", () => { p.classList.remove("playing"); pp.textContent = "Play"; });
+    v.on("ended", () => { p.classList.remove("playing"); pp.textContent = "Play"; });
+    v.on("timeupdate", d => { fill.style.width = (d.percent * 100) + "%"; t.textContent = `${mmss(d.seconds)} / ${mmss(d.duration)}`; });
+    ui.addEventListener("click", e => {
+      e.stopPropagation();
+      const bar = e.target.closest(".bar");
+      if (bar) { const r = bar.getBoundingClientRect(); v.getDuration().then(d => v.setCurrentTime(d * (e.clientX - r.left) / r.width)); return; }
+      v.getPaused().then(paused => paused ? v.play().catch(() => {}) : v.pause());
+    });
+  });
+}
 function syncPlayers(slide) {
   players.forEach(p => {
     const here = slide.contains(p), f = p.querySelector("iframe");
-    if (here && !f) {
-      const n = document.createElement("iframe");
-      n.src = `https://player.vimeo.com/video/${p.dataset.vimeo}?title=0&byline=0&portrait=0&badge=0&dnt=1&color=ffffff`;
-      n.allow = "autoplay; fullscreen; picture-in-picture"; n.allowFullscreen = true;
-      p.appendChild(n);
-    } else if (!here && f) f.remove(); // stops playback when you leave the slide
+    if (here && !f) mountPlayer(p);
+    else if (!here && f) { p.innerHTML = ""; p._v = null; p.classList.remove("playing"); } // stops playback on leave
   });
 }
 const next = () => show(cur + 1), prev = () => show(cur - 1);
