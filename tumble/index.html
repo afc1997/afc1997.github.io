@@ -53,6 +53,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 .f .m{position:relative;width:100%;height:100%;overflow:hidden;background:#ececec}
 .f img,.f video{display:block;width:100%;height:100%;object-fit:cover}
 .f.mb .m::after{display:none}
+.f.endclip video,.f.endclip img{transform:scale(1.25);transform-origin:50% 10%}
 .f .m::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to bottom, rgba(0,0,0,.28) 0, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 62%, rgba(0,0,0,.42) 100%)}
 .f figcaption{position:absolute;left:1.6cqw;bottom:1.3cqw;right:1.6cqw;font-family:var(--serif);font-size:.82cqw;line-height:1.2;color:rgba(255,255,255,.78);z-index:3}
@@ -93,7 +94,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 .player .bar{flex:1;height:1.4cqw;display:flex;align-items:center;cursor:pointer}
 .player .bar span{position:relative;display:block;width:100%;height:1px;background:rgba(255,255,255,.35)}
 .player .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff}
-.player.zoom iframe{transform:scale(1.13)}
+.player.zoom iframe{transform:scale(1.2)}
 .facade{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
 .facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .3s}
 .facade:hover img{opacity:1}
@@ -162,8 +163,8 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
       <p>The goal of this film will be to move almost like a visual dance, moving between the worlds of the old and the new, and finding the visual parallels between the two: the movement of a hand mirrored by a laser, or the precision of a stitching machine echoed by a craftsmanship of the traditional weaving tool. These connections will be our central thesis and will be told through the relationship created by the visuals.</p>
     </div>
   </div>
-  <figure class="f" data-m="044" data-c="Old" style="left:50%;top:0;width:50%;height:50%"></figure>
-  <figure class="f" data-m="039" data-c="New" style="left:50%;top:50%;width:50%;height:50%"></figure>
+  <figure class="f" data-m="044" data-c="Old" style="left:0%;top:0;width:50%;height:50%"></figure>
+  <figure class="f" data-m="039" data-c="New" style="left:0%;top:50%;width:50%;height:50%"></figure>
 </div></section>
 
 <!-- 06 SCRIPT — full bleed -->
@@ -333,8 +334,8 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <!-- 20 PRODUCTION DESIGN & PALETTE — split, images left -->
 <section class="slide ir"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Production Design</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <figure class="f" data-m="035" style="left:0;top:0;width:50%;height:60%"></figure>
-  <figure class="f" data-m="007" style="left:0;top:60%;width:25%;height:40%"></figure>
+  <figure class="f" data-m="035" style="left:50%;top:0;width:50%;height:60%"></figure>
+  <figure class="f" data-m="007" style="left:50%;top:60%;width:25%;height:40%"></figure>
   <figure class="f" data-m="066" style="left:75%;top:60%;width:25%;height:40%"></figure>
   <div class="pane l">
     <div class="mega sec" style="font-size:6.4cqw;line-height:.9">Production<br>design</div>
@@ -379,9 +380,9 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <!-- 24 END — full bleed -->
 <section class="slide full"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Thank you</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <figure class="f" data-m="079" style="inset:0"></figure>
+  <figure class="f endclip" data-m="093" style="inset:0"></figure>
   <div class="mega white" style="position:absolute;left:2.3cqw;bottom:4.2cqw;font-size:17cqw;z-index:4">Thank you</div>
-  <div class="lede white" style="position:absolute;left:62%;top:50%;transform:translateY(-50%);width:26%;z-index:4;text-shadow:0 0 1.5cqw rgba(0,0,0,.35)"><p>We're incredibly excited to collaborate with TUMBLE on this film. Our goal is to create something visually ambitious and immersive while remaining thoughtful about the realities of production.</p><p style="margin-top:.7em">We'll approach the project with an emphasis on resourcefulness, authenticity, and a strong visual point of view, making the most of the locations, people, and materials available to us.</p></div>
+  <div class="lede white" style="position:absolute;left:69%;top:50%;transform:translateY(-50%);width:27%;z-index:4;text-shadow:0 0 1.5cqw rgba(0,0,0,.35)"><p>We're incredibly excited to collaborate with TUMBLE on this film. Our goal is to create something visually ambitious and immersive while remaining thoughtful about the realities of production.</p><p style="margin-top:.7em">We'll approach the project with an emphasis on resourcefulness, authenticity, and a strong visual point of view, making the most of the locations, people, and materials available to us.</p></div>
 </div></section>
 
 <div class="hint">← → to navigate &nbsp;·&nbsp; F fullscreen</div>
