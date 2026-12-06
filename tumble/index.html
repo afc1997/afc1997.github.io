@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vintage Ahead of Its Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;
+  --ink:#111111;
+  --mute:#8a8a8a;
+  --rule:#e6e6e6;
+  --sans:"Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif:"Newsreader", "Times New Roman", Times, serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+
+/* ---------- slide frame ---------- */
+.slide{height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;scroll-snap-align:start}
+.stage{position:relative;width:min(100vw, calc(100svh * 16 / 9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--paper)}
+
+/* running head — 4 columns, two per half, so it locks to the split */
+.rh{position:absolute;left:0;right:0;top:2.2cqw;display:grid;grid-template-columns:repeat(4,1fr);font-size:.8cqw;line-height:1.35;letter-spacing:-.005em;z-index:6;pointer-events:none}
+.rh span{display:block;padding:0 3cqw 0 3cqw}
+.rh span:nth-child(2),.rh span:nth-child(4){padding-left:0}
+.il .rh span:nth-child(-n+2), .ir .rh span:nth-child(n+3), .full .rh span{color:#fff}
+
+/* white text pane = the half that isn't image */
+.pane{position:absolute;top:0;bottom:0;width:50%}
+.pane.l{left:0} .pane.r{left:50%}
+.pane > *{position:absolute}
+
+/* type */
+.mega{font-weight:300;letter-spacing:-.055em;line-height:.82;white-space:nowrap}
+.sec{left:2.6cqw;top:12.5%;font-size:8.6cqw}
+.h{font-weight:300;font-size:4.4cqw;letter-spacing:-.04em;line-height:.95}
+.lede{font-family:var(--serif);font-size:1.3cqw;line-height:1.32}
+.body{font-size:1.12cqw;line-height:1.42;letter-spacing:-.005em}
+.body p+p{margin-top:.9em}
+.label{font-size:.8cqw;color:var(--mute)}
+.white{color:#fff}
+
+/* figures */
+.f{position:absolute}
+.f .m{position:relative;width:100%;height:100%;overflow:hidden;background:#ececec}
+.f img,.f video{display:block;width:100%;height:100%;object-fit:cover}
+.f .m::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom, rgba(0,0,0,.28) 0, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 62%, rgba(0,0,0,.42) 100%)}
+.f figcaption{position:absolute;left:1.6cqw;bottom:1.3cqw;right:1.6cqw;font-family:var(--serif);font-size:.82cqw;line-height:1.3;color:rgba(255,255,255,.78);z-index:3}
+.f figcaption i{font-style:italic}
+.f.top figcaption{bottom:auto;top:5.4cqw}
+
+/* script beats */
+.beat{position:absolute;font-family:var(--serif);font-size:1.22cqw;line-height:1.34;z-index:4}
+.beat b{display:block;font-family:var(--sans);font-weight:400;font-size:.8cqw;margin-bottom:.45cqw;font-variant-numeric:tabular-nums;opacity:.7}
+.beat.w{color:#fff}
+.on-img{bottom:4.2cqw}
+
+/* shot list */
+.shots{position:absolute;left:3cqw;right:3cqw;top:15.5%;display:grid;grid-template-columns:repeat(var(--n,3),1fr);column-gap:2cqw}
+.shots .f{position:relative}
+.shots .f .m{height:auto;aspect-ratio:16/9}
+.shots .f .m::after{display:none}
+.shots .f figcaption{position:static;color:var(--mute);margin-top:.5cqw;font-size:.78cqw}
+.shot .meta{margin-top:2.2cqw;padding-top:.7cqw;border-top:1px solid var(--ink);display:grid;grid-template-columns:5.4cqw 1fr;font-size:.8cqw;line-height:1.35}
+.shot .meta .no{font-variant-numeric:tabular-nums}
+.shot .meta .spec{color:var(--mute)}
+.shot .line{margin-top:1.1cqw;font-family:var(--serif);font-size:1.22cqw;line-height:1.34;padding-right:2cqw}
+.shots.two{--n:2}
+
+/* audio / visual references */
+.player{position:absolute;background:#000;z-index:2}
+.player{display:block;color:#fff;text-decoration:none;overflow:hidden}
+.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .3s}
+.player:hover img{opacity:1}
+.player .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:1.1cqw;padding:.7cqw 1.3cqw;border:1px solid rgba(255,255,255,.85);border-radius:99px;backdrop-filter:blur(4px);background:rgba(0,0,0,.18)}
+.player .cap{position:absolute;left:1.6cqw;bottom:1.3cqw;font-family:var(--serif);font-size:.82cqw;color:rgba(255,255,255,.85)}
+.player .cap b{font-family:var(--sans);font-weight:400;margin-right:.6cqw}
+.av{list-style:none;font-family:var(--serif);font-size:1.12cqw;line-height:1.35}
+.av li{display:grid;grid-template-columns:2.6cqw 1fr;column-gap:0}
+.av li + li{margin-top:.5cqw}
+.av span{font-family:var(--sans);font-size:.8cqw;color:var(--mute);padding-top:.25cqw}
+.av i{font-style:italic}
+.av em{font-style:normal;font-family:var(--sans);font-size:.8cqw;color:var(--mute)}
+
+/* nav hint */
+.hint{position:fixed;right:16px;bottom:14px;font:400 11px/1 var(--sans);color:var(--mute);z-index:20;letter-spacing:.01em;pointer-events:none;transition:opacity .6s}
+
+@media (max-aspect-ratio: 1/1){
+  html{scroll-snap-type:none}
+  .slide{height:auto;padding:3vw 0}
+  .stage{width:100vw}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 01 COVER — split, image right -->
+<section class="slide full cover"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="068" style="inset:0"></figure>
+  <div class="mega white" style="position:absolute;left:2.3cqw;bottom:2.4cqw;font-size:10.4cqw;line-height:.86;z-index:4">Vintage ahead<br>of its time</div>
+</div></section>
+
+<!-- 02 HELLO — split, image right -->
+<section class="slide ir"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Hello</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="pane l">
+    <div class="mega sec">Hello</div>
+    <div class="lede" style="left:3cqw;top:50%;width:70%">Old and new. Working in tandem.</div>
+    <div class="body" style="left:3cqw;top:58%;width:62%">
+      <p>A Tumble rug is two things at once: a pattern centuries in the making, and a rug built for the life you actually live.</p>
+      <p>This film never picks one. The weaver's hand and the robot arm get the same light, the same frame, the same respect.</p>
+    </div>
+  </div>
+  <figure class="f" data-m="031" style="left:50%;top:0;width:50%;height:100%"></figure>
+</div></section>
+
+<!-- 03 LUXURY — split, stacked images left -->
+<section class="slide il"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Luxury</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="088" style="left:0;top:0;width:50%;height:58%"></figure>
+  <figure class="f" data-m="017" style="left:0;top:58%;width:25%;height:42%"></figure>
+  <figure class="f" data-m="012" style="left:25%;top:58%;width:25%;height:42%"></figure>
+  <div class="pane r">
+    <div class="mega sec">Luxury</div>
+    <div class="lede" style="left:3cqw;top:50%;width:70%">Fashion language, grounded in the real world.</div>
+    <div class="body" style="left:3cqw;top:58%;width:62%">
+      <p>We shoot the rug the way a house shoots a coat: slow, sculptural, lit like an object worth wanting.</p>
+      <p>Then we drop it into real life — wine, honey, dirt — and let it survive.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 LUXURY BOARD — full-bleed 2×2 -->
+<section class="slide full"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Luxury — References</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="101" style="left:0;top:0;width:50%;height:50%"></figure>
+  <figure class="f" data-m="067" style="left:50%;top:0;width:50%;height:50%"></figure>
+  <figure class="f" data-m="083" style="left:0;top:50%;width:50%;height:50%"></figure>
+  <figure class="f" data-m="110" style="left:50%;top:50%;width:50%;height:50%"></figure>
+</div></section>
+
+<!-- 05 APPROACH — split, stacked right: old / new -->
+<section class="slide ir"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Approach</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="pane l">
+    <div class="mega sec">Approach</div>
+    <div class="body" style="left:3cqw;top:46%;width:62%">
+      <p>Two halves, one loop.</p>
+      <p>First, the ritual: making, dyeing, testing. Match cuts turn craft and machine into a single gesture.</p>
+      <p>Then, the mess. The rug takes everything a home can throw at it.</p>
+      <p>The film ends on its opening frame, untouched. That loop is the argument: nothing was lost.</p>
+    </div>
+  </div>
+  <figure class="f" data-m="044" data-c="Old" style="left:50%;top:0;width:50%;height:50%"></figure>
+  <figure class="f" data-m="039" data-c="New" style="left:50%;top:50%;width:50%;height:50%"></figure>
+</div></section>
+
+<!-- 06 SCRIPT — full bleed -->
+<section class="slide full"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="065" style="inset:0"></figure>
+  <div class="lede white" style="position:absolute;left:53%;top:40%;width:24%;z-index:4">Eighteen beats. One rug, one quiet room, one washing machine.</div>
+  <div class="mega white" style="position:absolute;left:2.3cqw;bottom:2cqw;font-size:17cqw;z-index:4">Script</div>
+</div></section>
+
+<!-- BEAT 01 — full bleed -->
+<section class="slide full"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="047" style="inset:0"></figure>
+  <div class="beat w on-img" style="left:72%;width:24%"><b>01 — Wide · Slow push-in</b>Open on a rug inexplicably suspended in the air. Slowly the camera pushes in.</div>
+</div></section>
+
+<!-- SHOT LIST 02–04 -->
+<section class="slide"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="shots">
+    <div class="shot"><figure class="f" data-m="096"></figure>
+      <div class="meta"><span class="no">02</span><span class="spec">ECU · Warp &amp; weaver's hand · Locked</span></div>
+      <div class="line">Suddenly, we cut to: vertical strings, pulled taut across a weaving board. The wrinkled hand of a master weaver appears and runs across them.</div></div>
+    <div class="shot"><figure class="f" data-m="123"></figure>
+      <div class="meta"><span class="no">03</span><span class="spec">Macro · Laser · Dark space</span></div>
+      <div class="line">A laser pierces a dark space, moving across the vertical pattern of a rug, mirroring the weaver's hand.</div></div>
+    <div class="shot"><figure class="f" data-m="070"></figure>
+      <div class="meta"><span class="no">04</span><span class="spec">Macro · Lens racks in and out</span></div>
+      <div class="line">The laser's lens moves in and out, changing the pattern as it traces the rug's design.</div></div>
+  </div>
+</div></section>
+
+<!-- SHOT LIST 05 -->
+<section class="slide"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="shots">
+    <div class="shot"><figure class="f" data-m="091"></figure>
+      <div class="meta"><span class="no">05A</span><span class="spec">Macro · Dye falls · High speed</span></div>
+      <div class="line">A series of different coloured traditional dyes. They fall —</div></div>
+    <div class="shot"><figure class="f" data-m="054"></figure>
+      <div class="meta"><span class="no">05B</span><span class="spec">Top shot · Dye spills</span></div>
+      <div class="line">— spill —</div></div>
+    <div class="shot"><figure class="f" data-m="073"></figure>
+      <div class="meta"><span class="no">05C</span><span class="spec">Insert · Dye stains fibre</span></div>
+      <div class="line">— and stain onto the fibres of a rug.</div></div>
+  </div>
+</div></section>
+
+<!-- SHOT LIST 06–08 -->
+<section class="slide"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="shots">
+    <div class="shot"><figure class="f" data-m="016"></figure>
+      <div class="meta"><span class="no">06</span><span class="spec">ECU · Stitch head · Repetition</span></div>
+      <div class="line">A stitching machine shoots thread into a rug's edge. Its steady mechanical movement creates a pattern in the fibres.</div></div>
+    <div class="shot"><figure class="f" data-m="052"></figure>
+      <div class="meta"><span class="no">07</span><span class="spec">Insert · Weaver's hook · Locked</span></div>
+      <div class="line">A hand gracefully hooks thread and tucks it into place using a traditional weaver's hook.</div></div>
+    <div class="shot"><figure class="f" data-m="032"></figure>
+      <div class="meta"><span class="no">08</span><span class="spec">Medium · Robot arm · Durability test</span></div>
+      <div class="line">A robot arm pulls and tugs at the rug, pulling its fibres tight, testing its durability.</div></div>
+  </div>
+</div></section>
+
+<!-- SHOT LIST 09–11 -->
+<section class="slide"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="shots">
+    <div class="shot"><figure class="f" data-m="037"></figure>
+      <div class="meta"><span class="no">09</span><span class="spec">MCU · Elderly woman · Inspecting</span></div>
+      <div class="line">An elderly woman looks up at the rug, inspecting it for any flaws.</div></div>
+    <div class="shot"><figure class="f" data-m="119"></figure>
+      <div class="meta"><span class="no">10</span><span class="spec">Wide · Rug collapses · Hard shadow</span></div>
+      <div class="line">Suddenly, the rug falls into a pile, folding in on itself, collapsing into shadow.</div></div>
+    <div class="shot"><figure class="f" data-m="115"></figure>
+      <div class="meta"><span class="no">11</span><span class="spec">Insert · Hands smooth the pile</span></div>
+      <div class="line">Hands unroll the rug, flattening it out and stretching it. They stroke its fibres, smoothing it out as —</div></div>
+  </div>
+</div></section>
+
+<!-- BEAT 12 — full bleed -->
+<section class="slide full"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="103" style="inset:0"></figure>
+  <div class="mega white" style="position:absolute;left:2.3cqw;bottom:2cqw;font-size:17cqw;z-index:4">Splash!</div>
+  <div class="beat w on-img" style="left:72%;width:24%"><b>12 — Hard cut · Sound hit</b>SPLASH!</div>
+</div></section>
+
+<!-- BEAT 13 — full-bleed triptych -->
+<section class="slide full"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="081" style="left:0;top:0;width:33.334%;height:100%"></figure>
+  <figure class="f" data-m="043" style="left:33.333%;top:0;width:33.334%;height:100%"></figure>
+  <figure class="f" data-m="060" style="left:66.666%;top:0;width:33.334%;height:100%"></figure>
+  <div class="beat w" style="left:36.3%;top:14%;width:26%"><b>13 — Macro · 1000fps</b>All of them splashing onto the rug, muddying its beautiful patterns and dripping down off the fibres.</div>
+  <div class="h white" style="position:absolute;left:3cqw;bottom:3.6cqw;z-index:4">Wine</div>
+  <div class="h white" style="position:absolute;left:36.3%;bottom:3.6cqw;z-index:4">Honey</div>
+  <div class="h white" style="position:absolute;left:69.6%;bottom:3.6cqw;z-index:4">Dirt</div>
+</div></section>
+
+<!-- SHOT LIST 14–15 -->
+<section class="slide"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="shots two">
+    <div class="shot"><figure class="f" data-m="113"></figure>
+      <div class="meta"><span class="no">14</span><span class="spec">Wide · Washer alone · Centred · Hard cut</span></div>
+      <div class="line">Hard cut to a washing machine sitting alone in the middle of a quiet room. Spinning and shaking as something shoots by within it.</div></div>
+    <div class="shot"><figure class="f" data-m="046"></figure>
+      <div class="meta"><span class="no">15</span><span class="spec">Medium · Door opens · Reach in</span></div>
+      <div class="line">The elderly woman opens the door of the washing machine and reaches inside.</div></div>
+  </div>
+</div></section>
+
+<!-- SHOT LIST 16–17 -->
+<section class="slide"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="shots two">
+    <div class="shot"><figure class="f" data-m="099"></figure>
+      <div class="meta"><span class="no">16</span><span class="spec">Medium · Rug unfurls · 120fps</span></div>
+      <div class="line">She pulls out the rug, holding it up and letting it fall, its body fluttering out like a sail.</div></div>
+    <div class="shot"><figure class="f" data-m="015"></figure>
+      <div class="meta"><span class="no">17</span><span class="spec">CU · Elderly woman · Inspecting</span></div>
+      <div class="line">She glances at it, inspecting it for any flaws.</div></div>
+  </div>
+</div></section>
+
+<!-- BEAT 18 — full bleed -->
+<section class="slide full"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="075" style="inset:0"></figure>
+  <div class="beat w on-img" style="left:72%;width:24%"><b>18 — Wide · Locked · Mirrors 01</b>We see the rug suspended in air, motionless, just as in the beginning.</div>
+  <div class="mega white" style="position:absolute;left:2.3cqw;bottom:2cqw;font-size:12cqw;z-index:4">It's perfect.</div>
+</div></section>
+
+<!-- 18 CASTING — split, stacked left -->
+<section class="slide il"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Casting</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="014" style="left:0;top:0;width:50%;height:58%"></figure>
+  <figure class="f" data-m="062" style="left:0;top:58%;width:25%;height:42%"></figure>
+  <figure class="f" data-m="049" style="left:25%;top:58%;width:25%;height:42%"></figure>
+  <div class="pane r">
+    <div class="mega sec">Casting</div>
+    <div class="body" style="left:3cqw;top:50%;width:62%">
+      <p>Real makers, not models. Faces with history.</p>
+      <p>At the centre, an elderly woman whose single glance at the end carries the whole film. Hands are cast as carefully as faces: weathered, precise, unhurried.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 19 CAMERA — split, image right -->
+<section class="slide ir"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Cinematography</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="pane l">
+    <div class="mega sec">Camera</div>
+    <div class="body" style="left:3cqw;top:50%;width:62%">
+      <p>Locked-off, symmetrical, patient. Raking window light across pile and fringe.</p>
+      <p>Macro on fibre and dye; wide, centred frames for the rug in the air. The camera moves only when the machine does.</p>
+    </div>
+  </div>
+  <figure class="f" data-m="058" style="left:50%;top:0;width:50%;height:100%"></figure>
+</div></section>
+
+<!-- 20 PRODUCTION DESIGN — split, image left -->
+<section class="slide il"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Production Design</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="076" style="left:0;top:0;width:50%;height:100%"></figure>
+  <div class="pane r">
+    <div class="mega sec" style="font-size:6.4cqw;line-height:.9">Production<br>design</div>
+    <div class="body" style="left:3cqw;top:50%;width:62%">
+      <p>Empty, sculptural rooms. Bare plaster, timber floors, a single window.</p>
+      <p>The rug is the only pattern in frame — so when the mess hits, it reads like vandalism in a gallery.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 21 PALETTE — split, 2×2 right -->
+<section class="slide ir"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Palette</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="pane l">
+    <div class="mega sec">Palette</div>
+    <div class="body" style="left:3cqw;top:50%;width:62%"><p>Colour lives in the dye, never the set. Madder red, indigo, saffron, verdigris — saturated against neutral rooms and white light.</p></div>
+  </div>
+  <figure class="f" data-m="106" style="left:50%;top:0;width:25%;height:50%"></figure>
+  <figure class="f" data-m="109" style="left:75%;top:0;width:25%;height:50%"></figure>
+  <figure class="f" data-m="059" style="left:50%;top:50%;width:25%;height:50%"></figure>
+  <figure class="f" data-m="072" style="left:75%;top:50%;width:25%;height:50%"></figure>
+</div></section>
+
+<!-- 22 EDIT — split, stacked left -->
+<section class="slide il"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Edit</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f" data-m="055" style="left:0;top:0;width:50%;height:50%"></figure>
+  <figure class="f" data-m="036" style="left:0;top:50%;width:50%;height:50%"></figure>
+  <div class="pane r">
+    <div class="mega sec">Edit</div>
+    <div class="body" style="left:3cqw;top:50%;width:62%">
+      <p>The rhythm of a loom: horizontal, vertical, repeat.</p>
+      <p>Match cuts from hand to machine. A slow build, a hard cut at the splash, then air. The final frame mirrors the first.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 23 SOUND — split, stacked right -->
+<section class="slide ir"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Sound &amp; Music</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="pane l">
+    <div class="mega sec">Sound</div>
+    <div class="body" style="left:3cqw;top:50%;width:62%">
+      <p>Mechanical texture as score: shuttle, stitch, servo. A single sustained string underneath.</p>
+      <p>Silence before the splash. The spin cycle as percussion. Then quiet.</p>
+    </div>
+    <div class="label" style="left:3cqw;top:80%">A/V References</div>
+    <ol class="av" style="left:3cqw;top:83%;width:62%">
+      <li><span>01</span><div>FACE — <i>L A K E</i><br><em>Vimeo · 1:22</em></div></li>
+    </ol>
+  </div>
+  <a class="player" href="https://vimeo.com/359774214" target="_blank" rel="noopener" style="left:50%;top:0;width:50%;height:50%">
+    <img src="media/av01.jpg" alt="FACE — L A K E">
+    <span class="play">Play on Vimeo ↗</span>
+    <span class="cap"><b>A/V 01</b> FACE — <i>L A K E</i></span>
+  </a>
+  <figure class="f" data-m="038" style="left:50%;top:50%;width:25%;height:50%"></figure>
+  <figure class="f" data-m="108" style="left:75%;top:50%;width:25%;height:50%"></figure>
+</div></section>
+
+<!-- 24 END — white -->
+<section class="slide"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Thank you</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="label" style="position:absolute;left:3cqw;top:40%">Super</div>
+  <div class="h" style="position:absolute;left:3cqw;top:44%">Vintage ahead of its time.</div>
+  <div class="mega" style="position:absolute;left:2.4cqw;bottom:2.2cqw;font-size:10.6cqw">The Vintage Collection</div>
+</div></section>
+
+<div class="hint">↓ / → next &nbsp;·&nbsp; ↑ / ← previous</div>
+
+<script>
+const VIDEO = new Set("016 031 032 037 038 039 043 044 046 047 055 065 067 068 075 088 090 091 096 099 103 106 108 109 110 113 115 119".split(" "));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); }
+  else v.pause();
+}), {threshold: .15});
+
+document.querySelectorAll("figure.f[data-m]").forEach(f => {
+  if (f.querySelector(".m")) return; // already built (self-contained export)
+  const id = f.dataset.m, m = document.createElement("div");
+  m.className = "m";
+  if (VIDEO.has(id)) {
+    const v = document.createElement("video");
+    Object.assign(v, {muted: true, loop: true, playsInline: true, preload: "none", poster: `media/${id}.jpg`});
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.dataset.src = `media/${id}.mp4`;
+    m.appendChild(v); io.observe(v);
+  } else {
+    const i = new Image(); i.src = `media/${id}.jpg`; i.alt = f.dataset.c || f.dataset.r || ""; i.loading = "lazy";
+    m.appendChild(i);
+  }
+  f.appendChild(m);
+  if (f.dataset.c || f.dataset.r) {
+    const c = document.createElement("figcaption");
+    c.innerHTML = (f.dataset.c ? f.dataset.c + (f.dataset.r ? ". " : "") : "") + (f.dataset.r ? `<i>${f.dataset.r}</i>` : "");
+    f.appendChild(c);
+  }
+});
+
+const slides = [...document.querySelectorAll(".slide")];
+slides.forEach((s, i) => { const n = s.querySelector(".rh span:last-child"); if (n) n.textContent = String(i + 1).padStart(2, "0"); });
+// single-slide view: index.html?s=7 shows only slide 7 (for exports / screenshots)
+const only = parseInt(new URLSearchParams(location.search).get("s"), 10);
+if (only && slides[only-1]) slides.forEach((s, i) => { if (i !== only-1) s.style.display = "none"; });
+
+const current = () => {
+  let best = 0, d = Infinity;
+  slides.forEach((s, i) => { const t = Math.abs(s.getBoundingClientRect().top); if (t < d) { d = t; best = i; } });
+  return best;
+};
+addEventListener("keydown", e => {
+  const next = ["ArrowDown","ArrowRight","PageDown"," "].includes(e.key);
+  const prev = ["ArrowUp","ArrowLeft","PageUp"].includes(e.key);
+  if (!next && !prev) return;
+  e.preventDefault();
+  const i = Math.max(0, Math.min(slides.length - 1, current() + (next ? 1 : -1)));
+  slides[i].scrollIntoView({behavior: "smooth"});
+});
+// deep link: index.html#7 opens on slide 7
+const go = () => { const n = parseInt(location.hash.slice(1), 10); if (n && slides[n-1]) slides[n-1].scrollIntoView(); };
+go(); addEventListener("hashchange", go);
+const hint = document.querySelector(".hint");
+addEventListener("scroll", () => { hint.style.opacity = 0; }, {once: true});
+</script>
+</body>
+</html>
