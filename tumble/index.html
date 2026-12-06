@@ -455,7 +455,7 @@ function syncPlayers(slide) {
     const here = slide.contains(p), f = p.querySelector("iframe");
     if (here && !f) {
       const n = document.createElement("iframe");
-      n.src = `https://player.vimeo.com/video/${p.dataset.vimeo}?title=0&byline=0&portrait=0&dnt=1&color=ffffff`;
+      n.src = `https://player.vimeo.com/video/${p.dataset.vimeo}?title=0&byline=0&portrait=0&badge=0&dnt=1&color=ffffff`;
       n.allow = "autoplay; fullscreen; picture-in-picture"; n.allowFullscreen = true;
       p.appendChild(n);
     } else if (!here && f) f.remove(); // stops playback when you leave the slide
