@@ -52,6 +52,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 .f{position:absolute}
 .f .m{position:relative;width:100%;height:100%;overflow:hidden;background:#ececec}
 .f img,.f video{display:block;width:100%;height:100%;object-fit:cover}
+.f.mb .m::after{display:none}
 .f .m::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to bottom, rgba(0,0,0,.28) 0, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 62%, rgba(0,0,0,.42) 100%)}
 .f figcaption{position:absolute;left:1.6cqw;bottom:1.3cqw;right:1.6cqw;font-family:var(--serif);font-size:.82cqw;line-height:1.2;color:rgba(255,255,255,.78);z-index:3}
@@ -180,7 +181,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <!-- BEAT 01 — full bleed -->
 <section class="slide full"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <figure class="f" data-m="047" style="inset:0"></figure>
+  <figure class="f" data-m="013" style="inset:0"></figure>
   <div class="beat w on-img" style="left:72%;width:24%"><b>01</b>Open on a rug inexplicably suspended in the air. Slowly the camera pushes in.</div>
 </div></section>
 
@@ -272,10 +273,10 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <section class="slide"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <div class="shots two">
-    <div class="shot"><figure class="f" data-m="113"></figure>
+    <div class="shot"><figure class="f" data-m="108"></figure>
       <div class="meta"><span class="no">14</span></div>
       <div class="line">Hard cut to a washing machine sitting alone in the middle of a quiet room. Spinning and shaking as something shoots by within it.</div></div>
-    <div class="shot"><figure class="f" data-m="046"></figure>
+    <div class="shot"><figure class="f" data-m="118"></figure>
       <div class="meta"><span class="no">15</span></div>
       <div class="line">The elderly woman opens the door of the washing machine and reaches inside.</div></div>
   </div>
@@ -328,6 +329,20 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
     </div>
   </div>
   <figure class="f" data-m="058" style="left:50%;top:0;width:50%;height:100%"></figure>
+</div></section>
+
+<!-- MOODBOARD — full bleed 3×3 -->
+<section class="slide full"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Moodboard</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <figure class="f mb" data-m="078" style="left:0.000%;top:0.000%;width:33.334%;height:33.334%"></figure>
+  <figure class="f mb" data-m="093" style="left:33.333%;top:0.000%;width:33.334%;height:33.334%"></figure>
+  <figure class="f mb" data-m="020" style="left:66.667%;top:0.000%;width:33.334%;height:33.334%"></figure>
+  <figure class="f mb" data-m="084" style="left:0.000%;top:33.333%;width:33.334%;height:33.334%"></figure>
+  <figure class="f mb" data-m="102" style="left:33.333%;top:33.333%;width:33.334%;height:33.334%"></figure>
+  <figure class="f mb" data-m="027" style="left:66.667%;top:33.333%;width:33.334%;height:33.334%"></figure>
+  <figure class="f mb" data-m="126" style="left:0.000%;top:66.667%;width:33.334%;height:33.334%"></figure>
+  <figure class="f mb" data-m="112" style="left:33.333%;top:66.667%;width:33.334%;height:33.334%"></figure>
+  <figure class="f mb" data-m="077" style="left:66.667%;top:66.667%;width:33.334%;height:33.334%"></figure>
 </div></section>
 
 <!-- 20 PRODUCTION DESIGN — split, image left -->
@@ -403,7 +418,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <div class="rotate">Rotate your phone for the full view</div>
 
 <script>
-const VIDEO = new Set("016 031 032 037 038 039 043 044 046 047 055 065 067 068 075 088 090 091 096 099 103 106 108 109 110 113 115 119".split(" "));
+const VIDEO = new Set("016 031 032 037 038 039 043 044 046 047 055 065 067 068 075 088 090 091 093 112 118 126 096 099 103 106 108 109 110 113 115 119".split(" "));
 document.querySelectorAll("figure.f[data-m]").forEach(f => {
   if (f.querySelector(".m")) return;
   const id = f.dataset.m, m = document.createElement("div");
@@ -447,7 +462,8 @@ function show(i, instant) {
 }
 document.querySelectorAll(".player[data-vimeo]").forEach(p => {
   const facade = p.innerHTML;
-  p.addEventListener("click", () => {
+  p.addEventListener("click", e => {
+    e.stopPropagation();
     if (p.querySelector("iframe")) return;
     const f = document.createElement("iframe");
     f.src = `https://player.vimeo.com/video/${p.dataset.vimeo}?autoplay=1&title=0&byline=0&portrait=0&dnt=1&color=ffffff`;
