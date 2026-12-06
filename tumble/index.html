@@ -80,7 +80,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 
 /* audio / visual references */
 .sound-bg{position:absolute;left:50%;top:0;width:50%;height:100%;background:#000}
-.player{position:absolute;left:50%;width:50%;background:#000;z-index:2;overflow:hidden}
+.player{position:absolute;left:50%;width:50%;aspect-ratio:426/240;background:#000;z-index:2;overflow:hidden}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .facade{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
 .facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .3s}
@@ -193,7 +193,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <!-- BEAT 01 — full bleed -->
 <section class="slide full"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <figure class="f" data-m="013" style="inset:0"></figure>
+  <figure class="f" data-m="r01" style="inset:0"></figure>
   <div class="beat w on-img" style="left:72%;width:24%"><b>01</b>Open on a rug inexplicably suspended in the air. Slowly the camera pushes in.</div>
 </div></section>
 
@@ -269,16 +269,20 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
   <div class="beat w on-img" style="left:72%;width:24%"><b>12</b>SPLASH!</div>
 </div></section>
 
-<!-- BEAT 13 — full-bleed triptych -->
-<section class="slide full"><div class="stage">
-  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <figure class="f" data-m="081" style="left:0;top:0;width:33.334%;height:100%"></figure>
-  <figure class="f" data-m="043" style="left:33.333%;top:0;width:33.334%;height:100%"></figure>
-  <figure class="f" data-m="060" style="left:66.666%;top:0;width:33.334%;height:100%"></figure>
-  <div class="beat w" style="left:36.3%;top:14%;width:26%"><b>13</b>Wine. Honey. Dirt. The robot arm, dropping the mess down onto the rug. The mud and liquid drips down the rug, covering its beautiful patterns and falling off of the fibers.</div>
-  <div class="h white" style="position:absolute;left:3cqw;bottom:3.6cqw;z-index:4">Wine</div>
-  <div class="h white" style="position:absolute;left:36.3%;bottom:3.6cqw;z-index:4">Honey</div>
-  <div class="h white" style="position:absolute;left:69.6%;bottom:3.6cqw;z-index:4">Dirt</div>
+<!-- SHOT LIST 13 -->
+<section class="slide"><div class="stage">
+  <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
+  <div class="shots">
+    <div class="shot"><figure class="f" data-m="081"></figure>
+      <div class="meta"><span class="no">13A</span></div>
+      <div class="line">Wine.</div></div>
+    <div class="shot"><figure class="f" data-m="043"></figure>
+      <div class="meta"><span class="no">13B</span></div>
+      <div class="line">Honey.</div></div>
+    <div class="shot"><figure class="f" data-m="060"></figure>
+      <div class="meta"><span class="no">13C</span></div>
+      <div class="line">Dirt. The robot arm, dropping the mess down onto the rug. The mud and liquid drips down the rug, covering its beautiful patterns and falling off of the fibers.</div></div>
+  </div>
 </div></section>
 
 <!-- SHOT LIST 14–17 (14–15 combined) -->
@@ -331,21 +335,18 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
       <p>Bright vintage dyes meet cool modern metal, unified in post with one grade.</p>
     </div>
   </div>
-  <figure class="f" data-m="058" style="left:50%;top:0;width:50%;height:100%"></figure>
+  <figure class="f" data-m="080" style="left:50%;top:0;width:50%;height:100%"></figure>
 </div></section>
 
 <!-- MOODBOARD — full bleed 3×3 -->
 <section class="slide full"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Moodboard</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
-  <figure class="f mb" data-m="078" style="left:0.000%;top:0.000%;width:33.334%;height:33.334%"></figure>
-  <figure class="f mb" data-m="093" style="left:33.333%;top:0.000%;width:33.334%;height:33.334%"></figure>
-  <figure class="f mb" data-m="020" style="left:66.667%;top:0.000%;width:33.334%;height:33.334%"></figure>
-  <figure class="f mb" data-m="084" style="left:0.000%;top:33.333%;width:33.334%;height:33.334%"></figure>
-  <figure class="f mb" data-m="102" style="left:33.333%;top:33.333%;width:33.334%;height:33.334%"></figure>
-  <figure class="f mb" data-m="027" style="left:66.667%;top:33.333%;width:33.334%;height:33.334%"></figure>
-  <figure class="f mb" data-m="126" style="left:0.000%;top:66.667%;width:33.334%;height:33.334%"></figure>
-  <figure class="f mb" data-m="112" style="left:33.333%;top:66.667%;width:33.334%;height:33.334%"></figure>
-  <figure class="f mb" data-m="077" style="left:66.667%;top:66.667%;width:33.334%;height:33.334%"></figure>
+  <figure class="f mb" data-m="020" style="left:0.000%;top:0%;width:33.334%;height:50%"></figure>
+  <figure class="f mb" data-m="084" style="left:33.333%;top:0%;width:33.334%;height:50%"></figure>
+  <figure class="f mb" data-m="102" style="left:66.667%;top:0%;width:33.334%;height:50%"></figure>
+  <figure class="f mb" data-m="027" style="left:0.000%;top:50%;width:33.334%;height:50%"></figure>
+  <figure class="f mb" data-m="126" style="left:33.333%;top:50%;width:33.334%;height:50%"></figure>
+  <figure class="f mb" data-m="112" style="left:66.667%;top:50%;width:33.334%;height:50%"></figure>
 </div></section>
 
 <!-- 20 PRODUCTION DESIGN & PALETTE — split, images left -->
@@ -391,8 +392,8 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
     </div>
   </div>
   <div class="sound-bg"></div>
-  <div class="player" data-vimeo="1194050721" style="top:0;height:50%"></div>
-  <div class="player" data-vimeo="1061484821" style="top:50%;height:50%"></div>
+  <div class="player" data-vimeo="1194050721" style="top:0"></div>
+  <div class="player" data-vimeo="1061484821" style="bottom:0"></div>
 </div></section>
 
 <!-- 24 END — full bleed -->
@@ -408,7 +409,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <div class="rotate">Rotate your phone for the full view</div>
 
 <script>
-const VIDEO = new Set("016 031 032 037 038 039 043 044 046 047 055 065 067 068 075 088 090 091 093 112 118 126 096 099 103 106 108 109 110 113 115 119".split(" "));
+const VIDEO = new Set("016 031 032 037 038 039 043 044 046 047 055 065 067 068 075 080 088 090 091 093 112 118 126 096 099 103 106 108 109 110 113 115 119".split(" "));
 document.querySelectorAll("figure.f[data-m]").forEach(f => {
   if (f.querySelector(".m")) return;
   const id = f.dataset.m, m = document.createElement("div");
