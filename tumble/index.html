@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vintage Ahead of Its Time</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,12 +18,14 @@
   --serif:"Newsreader", "Times New Roman", Times, serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-snap-type:y mandatory;background:var(--paper)}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--paper)}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 
 /* ---------- slide frame ---------- */
-.slide{height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;scroll-snap-align:start}
-.stage{position:relative;width:min(100vw, calc(100svh * 16 / 9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--paper)}
+.slide{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y pinch-zoom}
+.stage{position:relative;width:min(100vw, calc(100vh * 16 / 9));width:min(100vw, calc(100dvh * 16 / 9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--paper)}
 
 /* running head — 4 columns, two per half, so it locks to the split */
 .rh{position:absolute;left:0;right:0;top:2.2cqw;display:grid;grid-template-columns:repeat(4,1fr);font-size:.8cqw;line-height:1.35;letter-spacing:-.005em;z-index:6;pointer-events:none}
@@ -40,9 +42,9 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
 .mega{font-weight:300;letter-spacing:-.055em;line-height:.82;white-space:nowrap}
 .sec{left:2.6cqw;top:12.5%;font-size:8.6cqw}
 .h{font-weight:300;font-size:4.4cqw;letter-spacing:-.04em;line-height:.95}
-.lede{font-family:var(--serif);font-size:1.3cqw;line-height:1.32}
-.body{font-size:1.12cqw;line-height:1.42;letter-spacing:-.005em}
-.body p+p{margin-top:.9em}
+.lede{font-family:var(--serif);font-size:1.3cqw;line-height:1.18;letter-spacing:-.012em}
+.body{font-size:1.12cqw;line-height:1.26;letter-spacing:-.018em}
+.body p+p{margin-top:.7em}
 .label{font-size:.8cqw;color:var(--mute)}
 .white{color:#fff}
 
@@ -52,12 +54,12 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
 .f img,.f video{display:block;width:100%;height:100%;object-fit:cover}
 .f .m::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to bottom, rgba(0,0,0,.28) 0, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 62%, rgba(0,0,0,.42) 100%)}
-.f figcaption{position:absolute;left:1.6cqw;bottom:1.3cqw;right:1.6cqw;font-family:var(--serif);font-size:.82cqw;line-height:1.3;color:rgba(255,255,255,.78);z-index:3}
+.f figcaption{position:absolute;left:1.6cqw;bottom:1.3cqw;right:1.6cqw;font-family:var(--serif);font-size:.82cqw;line-height:1.2;color:rgba(255,255,255,.78);z-index:3}
 .f figcaption i{font-style:italic}
 .f.top figcaption{bottom:auto;top:5.4cqw}
 
 /* script beats */
-.beat{position:absolute;font-family:var(--serif);font-size:1.22cqw;line-height:1.34;z-index:4}
+.beat{position:absolute;font-family:var(--serif);font-size:1.22cqw;line-height:1.18;letter-spacing:-.012em;z-index:4}
 .beat b{display:block;font-family:var(--sans);font-weight:400;font-size:.8cqw;margin-bottom:.45cqw;font-variant-numeric:tabular-nums;opacity:.7}
 .beat.w{color:#fff}
 .on-img{bottom:4.2cqw}
@@ -68,10 +70,10 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
 .shots .f .m{height:auto;aspect-ratio:16/9}
 .shots .f .m::after{display:none}
 .shots .f figcaption{position:static;color:var(--mute);margin-top:.5cqw;font-size:.78cqw}
-.shot .meta{margin-top:2.2cqw;padding-top:.7cqw;border-top:1px solid var(--ink);display:grid;grid-template-columns:5.4cqw 1fr;font-size:.8cqw;line-height:1.35}
+.shot .meta{margin-top:1.8cqw;padding-top:.6cqw;border-top:1px solid var(--ink);font-size:.8cqw;line-height:1.2}
 .shot .meta .no{font-variant-numeric:tabular-nums}
 .shot .meta .spec{color:var(--mute)}
-.shot .line{margin-top:1.1cqw;font-family:var(--serif);font-size:1.22cqw;line-height:1.34;padding-right:2cqw}
+.shot .line{margin-top:.9cqw;font-family:var(--serif);font-size:1.22cqw;line-height:1.18;letter-spacing:-.012em;padding-right:2cqw}
 .shots.two{--n:2}
 
 /* audio / visual references */
@@ -82,7 +84,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
 .player .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:1.1cqw;padding:.7cqw 1.3cqw;border:1px solid rgba(255,255,255,.85);border-radius:99px;backdrop-filter:blur(4px);background:rgba(0,0,0,.18)}
 .player .cap{position:absolute;left:1.6cqw;bottom:1.3cqw;font-family:var(--serif);font-size:.82cqw;color:rgba(255,255,255,.85)}
 .player .cap b{font-family:var(--sans);font-weight:400;margin-right:.6cqw}
-.av{list-style:none;font-family:var(--serif);font-size:1.12cqw;line-height:1.35}
+.av{list-style:none;font-family:var(--serif);font-size:1.12cqw;line-height:1.2;letter-spacing:-.012em}
 .av li{display:grid;grid-template-columns:2.6cqw 1fr;column-gap:0}
 .av li + li{margin-top:.5cqw}
 .av span{font-family:var(--sans);font-size:.8cqw;color:var(--mute);padding-top:.25cqw}
@@ -92,11 +94,11 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
 /* nav hint */
 .hint{position:fixed;right:16px;bottom:14px;font:400 11px/1 var(--sans);color:var(--mute);z-index:20;letter-spacing:.01em;pointer-events:none;transition:opacity .6s}
 
-@media (max-aspect-ratio: 1/1){
-  html{scroll-snap-type:none}
-  .slide{height:auto;padding:3vw 0}
-  .stage{width:100vw}
-  .hint{display:none}
+.count{position:fixed;left:16px;bottom:14px;font:400 11px/1 var(--sans);color:var(--mute);z-index:20;font-variant-numeric:tabular-nums;pointer-events:none}
+.rotate{display:none}
+@media (orientation:portrait) and (max-width:820px){
+  .hint,.count{display:none}
+  .rotate{display:block;position:fixed;left:0;right:0;bottom:18px;text-align:center;font:400 11px/1.3 var(--sans);color:var(--mute);z-index:20;pointer-events:none}
 }
 </style>
 </head>
@@ -176,7 +178,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
 <section class="slide full"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <figure class="f" data-m="047" style="inset:0"></figure>
-  <div class="beat w on-img" style="left:72%;width:24%"><b>01 — Wide · Slow push-in</b>Open on a rug inexplicably suspended in the air. Slowly the camera pushes in.</div>
+  <div class="beat w on-img" style="left:72%;width:24%"><b>01</b>Open on a rug inexplicably suspended in the air. Slowly the camera pushes in.</div>
 </div></section>
 
 <!-- SHOT LIST 02–04 -->
@@ -184,13 +186,13 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <div class="shots">
     <div class="shot"><figure class="f" data-m="096"></figure>
-      <div class="meta"><span class="no">02</span><span class="spec">ECU · Warp &amp; weaver's hand · Locked</span></div>
+      <div class="meta"><span class="no">02</span></div>
       <div class="line">Suddenly, we cut to: vertical strings, pulled taut across a weaving board. The wrinkled hand of a master weaver appears and runs across them.</div></div>
     <div class="shot"><figure class="f" data-m="123"></figure>
-      <div class="meta"><span class="no">03</span><span class="spec">Macro · Laser · Dark space</span></div>
+      <div class="meta"><span class="no">03</span></div>
       <div class="line">A laser pierces a dark space, moving across the vertical pattern of a rug, mirroring the weaver's hand.</div></div>
     <div class="shot"><figure class="f" data-m="070"></figure>
-      <div class="meta"><span class="no">04</span><span class="spec">Macro · Lens racks in and out</span></div>
+      <div class="meta"><span class="no">04</span></div>
       <div class="line">The laser's lens moves in and out, changing the pattern as it traces the rug's design.</div></div>
   </div>
 </div></section>
@@ -200,13 +202,13 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <div class="shots">
     <div class="shot"><figure class="f" data-m="091"></figure>
-      <div class="meta"><span class="no">05A</span><span class="spec">Macro · Dye falls · High speed</span></div>
-      <div class="line">A series of different coloured traditional dyes. They fall —</div></div>
+      <div class="meta"><span class="no">05A</span></div>
+      <div class="line">A series of different coloured traditional dyes. They&nbsp;fall&nbsp;—</div></div>
     <div class="shot"><figure class="f" data-m="054"></figure>
-      <div class="meta"><span class="no">05B</span><span class="spec">Top shot · Dye spills</span></div>
+      <div class="meta"><span class="no">05B</span></div>
       <div class="line">— spill —</div></div>
     <div class="shot"><figure class="f" data-m="073"></figure>
-      <div class="meta"><span class="no">05C</span><span class="spec">Insert · Dye stains fibre</span></div>
+      <div class="meta"><span class="no">05C</span></div>
       <div class="line">— and stain onto the fibres of a rug.</div></div>
   </div>
 </div></section>
@@ -216,13 +218,13 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <div class="shots">
     <div class="shot"><figure class="f" data-m="016"></figure>
-      <div class="meta"><span class="no">06</span><span class="spec">ECU · Stitch head · Repetition</span></div>
+      <div class="meta"><span class="no">06</span></div>
       <div class="line">A stitching machine shoots thread into a rug's edge. Its steady mechanical movement creates a pattern in the fibres.</div></div>
     <div class="shot"><figure class="f" data-m="052"></figure>
-      <div class="meta"><span class="no">07</span><span class="spec">Insert · Weaver's hook · Locked</span></div>
+      <div class="meta"><span class="no">07</span></div>
       <div class="line">A hand gracefully hooks thread and tucks it into place using a traditional weaver's hook.</div></div>
     <div class="shot"><figure class="f" data-m="032"></figure>
-      <div class="meta"><span class="no">08</span><span class="spec">Medium · Robot arm · Durability test</span></div>
+      <div class="meta"><span class="no">08</span></div>
       <div class="line">A robot arm pulls and tugs at the rug, pulling its fibres tight, testing its durability.</div></div>
   </div>
 </div></section>
@@ -232,13 +234,13 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <div class="shots">
     <div class="shot"><figure class="f" data-m="037"></figure>
-      <div class="meta"><span class="no">09</span><span class="spec">MCU · Elderly woman · Inspecting</span></div>
+      <div class="meta"><span class="no">09</span></div>
       <div class="line">An elderly woman looks up at the rug, inspecting it for any flaws.</div></div>
     <div class="shot"><figure class="f" data-m="119"></figure>
-      <div class="meta"><span class="no">10</span><span class="spec">Wide · Rug collapses · Hard shadow</span></div>
+      <div class="meta"><span class="no">10</span></div>
       <div class="line">Suddenly, the rug falls into a pile, folding in on itself, collapsing into shadow.</div></div>
     <div class="shot"><figure class="f" data-m="115"></figure>
-      <div class="meta"><span class="no">11</span><span class="spec">Insert · Hands smooth the pile</span></div>
+      <div class="meta"><span class="no">11</span></div>
       <div class="line">Hands unroll the rug, flattening it out and stretching it. They stroke its fibres, smoothing it out as —</div></div>
   </div>
 </div></section>
@@ -248,7 +250,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <figure class="f" data-m="103" style="inset:0"></figure>
   <div class="mega white" style="position:absolute;left:2.3cqw;bottom:2cqw;font-size:17cqw;z-index:4">Splash!</div>
-  <div class="beat w on-img" style="left:72%;width:24%"><b>12 — Hard cut · Sound hit</b>SPLASH!</div>
+  <div class="beat w on-img" style="left:72%;width:24%"><b>12</b>SPLASH!</div>
 </div></section>
 
 <!-- BEAT 13 — full-bleed triptych -->
@@ -257,7 +259,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
   <figure class="f" data-m="081" style="left:0;top:0;width:33.334%;height:100%"></figure>
   <figure class="f" data-m="043" style="left:33.333%;top:0;width:33.334%;height:100%"></figure>
   <figure class="f" data-m="060" style="left:66.666%;top:0;width:33.334%;height:100%"></figure>
-  <div class="beat w" style="left:36.3%;top:14%;width:26%"><b>13 — Macro · 1000fps</b>All of them splashing onto the rug, muddying its beautiful patterns and dripping down off the fibres.</div>
+  <div class="beat w" style="left:36.3%;top:14%;width:26%"><b>13</b>All of them splashing onto the rug, muddying its beautiful patterns and dripping down off the fibres.</div>
   <div class="h white" style="position:absolute;left:3cqw;bottom:3.6cqw;z-index:4">Wine</div>
   <div class="h white" style="position:absolute;left:36.3%;bottom:3.6cqw;z-index:4">Honey</div>
   <div class="h white" style="position:absolute;left:69.6%;bottom:3.6cqw;z-index:4">Dirt</div>
@@ -268,10 +270,10 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <div class="shots two">
     <div class="shot"><figure class="f" data-m="113"></figure>
-      <div class="meta"><span class="no">14</span><span class="spec">Wide · Washer alone · Centred · Hard cut</span></div>
+      <div class="meta"><span class="no">14</span></div>
       <div class="line">Hard cut to a washing machine sitting alone in the middle of a quiet room. Spinning and shaking as something shoots by within it.</div></div>
     <div class="shot"><figure class="f" data-m="046"></figure>
-      <div class="meta"><span class="no">15</span><span class="spec">Medium · Door opens · Reach in</span></div>
+      <div class="meta"><span class="no">15</span></div>
       <div class="line">The elderly woman opens the door of the washing machine and reaches inside.</div></div>
   </div>
 </div></section>
@@ -281,10 +283,10 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script — Shot list</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <div class="shots two">
     <div class="shot"><figure class="f" data-m="099"></figure>
-      <div class="meta"><span class="no">16</span><span class="spec">Medium · Rug unfurls · 120fps</span></div>
+      <div class="meta"><span class="no">16</span></div>
       <div class="line">She pulls out the rug, holding it up and letting it fall, its body fluttering out like a sail.</div></div>
     <div class="shot"><figure class="f" data-m="015"></figure>
-      <div class="meta"><span class="no">17</span><span class="spec">CU · Elderly woman · Inspecting</span></div>
+      <div class="meta"><span class="no">17</span></div>
       <div class="line">She glances at it, inspecting it for any flaws.</div></div>
   </div>
 </div></section>
@@ -293,7 +295,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
 <section class="slide full"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Script</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <figure class="f" data-m="075" style="inset:0"></figure>
-  <div class="beat w on-img" style="left:72%;width:24%"><b>18 — Wide · Locked · Mirrors 01</b>We see the rug suspended in air, motionless, just as in the beginning.</div>
+  <div class="beat w on-img" style="left:72%;width:24%"><b>18</b>We see the rug suspended in air, motionless, just as in the beginning.</div>
   <div class="mega white" style="position:absolute;left:2.3cqw;bottom:2cqw;font-size:12cqw;z-index:4">It's perfect.</div>
 </div></section>
 
@@ -396,18 +398,14 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-fo
   <div class="mega" style="position:absolute;left:2.4cqw;bottom:2.2cqw;font-size:10.6cqw">The Vintage Collection</div>
 </div></section>
 
-<div class="hint">↓ / → next &nbsp;·&nbsp; ↑ / ← previous</div>
+<div class="hint">← → to navigate &nbsp;·&nbsp; F fullscreen</div>
+<div class="count"></div>
+<div class="rotate">Rotate your phone for the full view</div>
 
 <script>
 const VIDEO = new Set("016 031 032 037 038 039 043 044 046 047 055 065 067 068 075 088 090 091 096 099 103 106 108 109 110 113 115 119".split(" "));
-const io = new IntersectionObserver(es => es.forEach(e => {
-  const v = e.target;
-  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(()=>{}); }
-  else v.pause();
-}), {threshold: .15});
-
 document.querySelectorAll("figure.f[data-m]").forEach(f => {
-  if (f.querySelector(".m")) return; // already built (self-contained export)
+  if (f.querySelector(".m")) return;
   const id = f.dataset.m, m = document.createElement("div");
   m.className = "m";
   if (VIDEO.has(id)) {
@@ -415,43 +413,81 @@ document.querySelectorAll("figure.f[data-m]").forEach(f => {
     Object.assign(v, {muted: true, loop: true, playsInline: true, preload: "none", poster: `media/${id}.jpg`});
     v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
     v.dataset.src = `media/${id}.mp4`;
-    m.appendChild(v); io.observe(v);
+    m.appendChild(v);
   } else {
-    const i = new Image(); i.src = `media/${id}.jpg`; i.alt = f.dataset.c || f.dataset.r || ""; i.loading = "lazy";
+    const i = new Image(); i.src = `media/${id}.jpg`; i.alt = ""; i.decoding = "async";
     m.appendChild(i);
   }
   f.appendChild(m);
-  if (f.dataset.c || f.dataset.r) {
-    const c = document.createElement("figcaption");
-    c.innerHTML = (f.dataset.c ? f.dataset.c + (f.dataset.r ? ". " : "") : "") + (f.dataset.r ? `<i>${f.dataset.r}</i>` : "");
-    f.appendChild(c);
-  }
 });
 
 const slides = [...document.querySelectorAll(".slide")];
-slides.forEach((s, i) => { const n = s.querySelector(".rh span:last-child"); if (n) n.textContent = String(i + 1).padStart(2, "0"); });
-// single-slide view: index.html?s=7 shows only slide 7 (for exports / screenshots)
-const only = parseInt(new URLSearchParams(location.search).get("s"), 10);
-if (only && slides[only-1]) slides.forEach((s, i) => { if (i !== only-1) s.style.display = "none"; });
+const N = slides.length, pad = n => String(n).padStart(2, "0");
+slides.forEach((s, i) => { const n = s.querySelector(".rh span:last-child"); if (n) n.textContent = pad(i + 1); });
+const count = document.querySelector(".count"), hint = document.querySelector(".hint");
+const vids = s => [...s.querySelectorAll("video")];
+const load = s => s && vids(s).forEach(v => { if (!v.src) { v.src = v.dataset.src; v.preload = "auto"; } });
 
-const current = () => {
-  let best = 0, d = Infinity;
-  slides.forEach((s, i) => { const t = Math.abs(s.getBoundingClientRect().top); if (t < d) { d = t; best = i; } });
-  return best;
-};
+let cur = -1;
+function show(i, instant) {
+  i = Math.max(0, Math.min(N - 1, i));
+  if (i === cur) return;
+  slides.forEach((s, k) => {
+    const on = k === i;
+    s.classList.toggle("on", on);
+    if (instant) s.style.transition = "none";
+    vids(s).forEach(v => on ? (load(s), v.play().catch(()=>{})) : v.pause());
+  });
+  if (instant) requestAnimationFrame(() => slides.forEach(s => s.style.transition = ""));
+  load(slides[i + 1]); load(slides[i - 1]);
+  cur = i;
+  count.textContent = `${pad(i + 1)} / ${pad(N)}`;
+  history.replaceState(null, "", `${location.search}#${i + 1}`);
+}
+const next = () => show(cur + 1), prev = () => show(cur - 1);
+const dismiss = () => { hint.style.opacity = 0; };
+
+// single-slide view for exports: ?s=7
+const only = parseInt(new URLSearchParams(location.search).get("s"), 10);
+const fromHash = () => parseInt(location.hash.slice(1), 10);
+show((only || fromHash() || 1) - 1, true);
+if (only) { count.style.display = hint.style.display = "none"; }
+addEventListener("hashchange", () => { const n = fromHash(); if (n) show(n - 1); });
+
 addEventListener("keydown", e => {
-  const next = ["ArrowDown","ArrowRight","PageDown"," "].includes(e.key);
-  const prev = ["ArrowUp","ArrowLeft","PageUp"].includes(e.key);
-  if (!next && !prev) return;
-  e.preventDefault();
-  const i = Math.max(0, Math.min(slides.length - 1, current() + (next ? 1 : -1)));
-  slides[i].scrollIntoView({behavior: "smooth"});
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (["ArrowRight","ArrowDown","PageDown"," ","Enter"].includes(k)) { e.preventDefault(); next(); dismiss(); }
+  else if (["ArrowLeft","ArrowUp","PageUp","Backspace"].includes(k)) { e.preventDefault(); prev(); dismiss(); }
+  else if (k === "Home") show(0); else if (k === "End") show(N - 1);
+  else if (k === "f" || k === "F") {
+    const d = document;
+    (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.())?.catch?.(()=>{});
+  }
 });
-// deep link: index.html#7 opens on slide 7
-const go = () => { const n = parseInt(location.hash.slice(1), 10); if (n && slides[n-1]) slides[n-1].scrollIntoView(); };
-go(); addEventListener("hashchange", go);
-const hint = document.querySelector(".hint");
-addEventListener("scroll", () => { hint.style.opacity = 0; }, {once: true});
+// click: left third goes back, anywhere else forward (links still work)
+addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  (e.clientX < innerWidth / 3 ? prev : next)(); dismiss();
+});
+// swipe
+let tx = null, ty = null;
+addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive: true});
+addEventListener("touchend", e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { (dx < 0 ? next : prev)(); dismiss(); }
+}, {passive: true});
+// trackpad / wheel: one slide per gesture
+let lock = 0;
+addEventListener("wheel", e => {
+  e.preventDefault();
+  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  const now = Date.now();
+  if (now < lock) { lock = Math.max(lock, now + 120); return; } // swallow momentum
+  if (Math.abs(d) < 10) return;
+  lock = now + 650; (d > 0 ? next : prev)(); dismiss();
+}, {passive: false});
 </script>
 </body>
 </html>
