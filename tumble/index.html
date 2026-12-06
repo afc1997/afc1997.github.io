@@ -77,13 +77,17 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 .shots.two{--n:2}
 
 /* audio / visual references */
-.player{position:absolute;background:#000;z-index:2}
-.player{display:block;color:#fff;text-decoration:none;overflow:hidden}
-.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .3s}
-.player:hover img{opacity:1}
-.player .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:1.1cqw;padding:.7cqw 1.3cqw;border:1px solid rgba(255,255,255,.85);border-radius:99px;backdrop-filter:blur(4px);background:rgba(0,0,0,.18)}
-.player .cap{position:absolute;left:1.6cqw;bottom:1.3cqw;font-family:var(--serif);font-size:.82cqw;color:rgba(255,255,255,.85)}
-.player .cap b{font-family:var(--sans);font-weight:400;margin-right:.6cqw}
+.sound-bg{position:absolute;left:50%;top:0;width:50%;height:100%;background:#000}
+.player{position:absolute;left:50%;width:50%;top:50%;transform:translateY(-50%);aspect-ratio:392/240;background:#000;z-index:2;overflow:hidden}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.facade{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
+.facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .3s}
+.facade:hover img{opacity:1}
+.facade .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 1.1cqw/1 var(--sans);color:#fff;padding:.8cqw 1.4cqw;border:1px solid rgba(255,255,255,.85);border-radius:99px;backdrop-filter:blur(4px);background:rgba(0,0,0,.18)}
+.vcap{position:absolute;left:53cqw;right:3cqw;bottom:2.4cqw;display:flex;justify-content:space-between;font-family:var(--serif);font-size:.82cqw;color:rgba(255,255,255,.8);z-index:3}
+.vcap b{font-family:var(--sans);font-weight:400;margin-right:.6cqw}
+.vcap a{font-family:var(--sans);color:inherit;text-decoration:none}
+.vcap a:hover{color:#fff}
 .av{list-style:none;font-family:var(--serif);font-size:1.12cqw;line-height:1.2;letter-spacing:-.012em}
 .av li{display:grid;grid-template-columns:2.6cqw 1fr;column-gap:0}
 .av li + li{margin-top:.5cqw}
@@ -375,18 +379,16 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
       <p>Mechanical texture as score: shuttle, stitch, servo. A single sustained string underneath.</p>
       <p>Silence before the splash. The spin cycle as percussion. Then quiet.</p>
     </div>
-    <div class="label" style="left:3cqw;top:80%">A/V References</div>
+    <div class="label" style="left:3cqw;top:80%">A/V Reference</div>
     <ol class="av" style="left:3cqw;top:83%;width:62%">
-      <li><span>01</span><div>FACE — <i>L A K E</i><br><em>Vimeo · 1:22</em></div></li>
+      <li><span>01</span><div>FACE — <i>L A K E</i><br><em>1:22</em></div></li>
     </ol>
   </div>
-  <a class="player" href="https://vimeo.com/359774214" target="_blank" rel="noopener" style="left:50%;top:0;width:50%;height:50%">
-    <img src="media/av01.jpg" alt="FACE — L A K E">
-    <span class="play">Play on Vimeo ↗</span>
-    <span class="cap"><b>A/V 01</b> FACE — <i>L A K E</i></span>
-  </a>
-  <figure class="f" data-m="038" style="left:50%;top:50%;width:25%;height:50%"></figure>
-  <figure class="f" data-m="108" style="left:75%;top:50%;width:25%;height:50%"></figure>
+  <div class="sound-bg"></div>
+  <div class="player" data-vimeo="359774214">
+    <button class="facade" aria-label="Play FACE by L A K E"><img src="media/av01.jpg" alt=""><span class="play">Play ▸</span></button>
+  </div>
+  <div class="vcap"><span><b>A/V 01</b> FACE — <i>L A K E</i></span><a href="https://vimeo.com/359774214" target="_blank" rel="noopener">Vimeo ↗</a></div>
 </div></section>
 
 <!-- 24 END — white -->
@@ -431,6 +433,7 @@ let cur = -1;
 function show(i, instant) {
   i = Math.max(0, Math.min(N - 1, i));
   if (i === cur) return;
+  document.querySelectorAll(".player[data-vimeo]").forEach(p => p.reset && p.reset());
   slides.forEach((s, k) => {
     const on = k === i;
     s.classList.toggle("on", on);
@@ -443,6 +446,17 @@ function show(i, instant) {
   count.textContent = `${pad(i + 1)} / ${pad(N)}`;
   history.replaceState(null, "", `${location.search}#${i + 1}`);
 }
+document.querySelectorAll(".player[data-vimeo]").forEach(p => {
+  const facade = p.innerHTML;
+  p.addEventListener("click", () => {
+    if (p.querySelector("iframe")) return;
+    const f = document.createElement("iframe");
+    f.src = `https://player.vimeo.com/video/${p.dataset.vimeo}?autoplay=1&title=0&byline=0&portrait=0&dnt=1&color=ffffff`;
+    f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
+    p.innerHTML = ""; p.appendChild(f);
+  });
+  p.reset = () => { if (p.querySelector("iframe")) p.innerHTML = facade; };
+});
 const next = () => show(cur + 1), prev = () => show(cur - 1);
 const dismiss = () => { hint.style.opacity = 0; };
 
@@ -466,7 +480,7 @@ addEventListener("keydown", e => {
 });
 // click: left third goes back, anywhere else forward (links still work)
 addEventListener("click", e => {
-  if (e.target.closest("a")) return;
+  if (e.target.closest("a, .player")) return;
   (e.clientX < innerWidth / 3 ? prev : next)(); dismiss();
 });
 // swipe
