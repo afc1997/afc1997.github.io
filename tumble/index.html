@@ -100,6 +100,16 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 .player .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff}
 .player.zoom iframe{transform:scale(1.2)}
 .player.zoom2 iframe{transform:scale(1.09)}
+.player.cover{top:0;height:100%;aspect-ratio:auto}
+.player.cover iframe{left:50%;right:auto;width:auto;aspect-ratio:16/9;transform:translateX(-50%)}
+.player .snd{cursor:pointer;flex:none}
+.player .pfs{width:1.1cqw;height:1.1cqw;flex:none;cursor:pointer}.player .pfs svg{display:block;width:100%;height:100%}
+.player .pfs .ex{display:none}.player:fullscreen .pfs .en{display:none}.player:fullscreen .pfs .ex{display:block}
+.player:fullscreen{width:100%;height:100%;aspect-ratio:auto;transform:none}
+.player:fullscreen iframe{left:0;right:0;width:100%;height:100%;aspect-ratio:auto;transform:none}
+.player:fullscreen .big{font-size:16px;padding:12px 20px}
+.player:fullscreen .ctl{left:28px;right:28px;bottom:22px;gap:18px;font-size:13px}
+.player:fullscreen .bar{height:22px}.player:fullscreen .pfs{width:18px;height:18px}
 .vlink{position:absolute;z-index:2;background:#0b0b0b;display:block;color:#fff;text-decoration:none}
 .vlink .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 1cqw/1 var(--sans);padding:.75cqw 1.3cqw;border:1px solid rgba(255,255,255,.8);border-radius:99px;transition:background .3s}
 .vlink:hover .big{background:rgba(255,255,255,.12)}
@@ -359,7 +369,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <section class="slide il"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Edit</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <div class="sound-bg" style="left:0"></div>
-  <div class="player" data-vimeo="1003596387" style="left:0;top:50%;transform:translateY(-50%)"></div>
+  <div class="player cover" data-vimeo="1003596387" data-auto style="left:0"></div>
   <div class="pane r">
     <div class="mega sec" style="font-size:8.6cqw;line-height:.9">Edit</div>
     <div class="body" style="left:3cqw;top:36%;width:80%">
@@ -451,12 +461,14 @@ const loadVimeo = () => vimeoApi || (vimeoApi = new Promise(res => {
   const t = document.createElement("script"); t.src = "https://player.vimeo.com/api/player.js"; t.onload = res; document.head.appendChild(t);
 }));
 const mmss = x => `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
+const FS_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><g class="en"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></g><g class="ex"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></g></svg>';
 function mountPlayer(p) {
+  const auto = "auto" in p.dataset;
   const f = document.createElement("iframe");
-  f.src = `https://player.vimeo.com/video/${p.dataset.vimeo}?controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&autopause=1&playsinline=1`;
+  f.src = `https://player.vimeo.com/video/${p.dataset.vimeo}?controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&autopause=1&playsinline=1${auto ? "&autoplay=1&muted=1&loop=1" : ""}`;
   f.allow = "autoplay; fullscreen; picture-in-picture";
   const ui = document.createElement("div"); ui.className = "ui";
-  ui.innerHTML = '<span class="big">Play</span><div class="ctl"><span class="pp">Play</span><div class="bar"><span><i></i></span></div><span class="t">00:00</span></div>';
+  ui.innerHTML = '<span class="big">Play</span><div class="ctl"><span class="pp">Play</span><div class="bar"><span><i></i></span></div><span class="t">00:00</span>' + (auto ? '<span class="snd">Sound on</span>' : '') + '<span class="pfs" title="Fullscreen">' + FS_SVG + '</span></div>';
   p.append(f, ui);
   loadVimeo().then(() => {
     if (!f.isConnected) return;
@@ -469,6 +481,8 @@ function mountPlayer(p) {
     v.on("timeupdate", d => { fill.style.width = (d.percent * 100) + "%"; t.textContent = `${mmss(d.seconds)} / ${mmss(d.duration)}`; });
     ui.addEventListener("click", e => {
       e.stopPropagation();
+      if (e.target.closest(".snd")) { v.getMuted().then(m => { v.setMuted(!m); if (m) v.setVolume(1); e.target.textContent = m ? "Mute" : "Sound on"; }); return; }
+      if (e.target.closest(".pfs")) { const d = document; (d.fullscreenElement ? d.exitFullscreen() : p.requestFullscreen?.())?.catch?.(()=>{}); return; }
       const bar = e.target.closest(".bar");
       if (bar) { const r = bar.getBoundingClientRect(); v.getDuration().then(d => v.setCurrentTime(d * (e.clientX - r.left) / r.width)); return; }
       v.getPaused().then(paused => paused ? v.play().catch(() => {}) : v.pause());
@@ -507,7 +521,6 @@ function toggleFS() {
   const d = document;
   (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.())?.catch?.(()=>{});
 }
-const FS_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><g class="en"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></g><g class="ex"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></g></svg>';
 if (document.documentElement.requestFullscreen) document.querySelectorAll(".rh").forEach(rh => {
   const b = document.createElement("button"); b.className = "fs"; b.type = "button";
   b.setAttribute("aria-label", "Toggle fullscreen"); b.title = "Fullscreen (F)"; b.innerHTML = FS_SVG;
