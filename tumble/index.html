@@ -321,7 +321,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
       <p>The script is simply a creative blueprint, not a rigid checklist. With the limitations we have, we must remain flexible, able to adapt individual moments to the machinery, spaces, and resources available in our chosen location. If one element isn't achievable, we'll find another way to communicate the same idea without compromising any of the film's visual ambition.</p>
     </div>
   </div>
-  <figure class="f" data-m="040" style="left:50%;top:0;width:50%;height:100%"></figure>
+  <figure class="f" data-m="121" style="left:50%;top:0;width:50%;height:100%"></figure>
 </div></section>
 
 <!-- 19 CAMERA — split, image right -->
@@ -369,7 +369,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <section class="slide il"><div class="stage">
   <div class="rh"><span>Tumble<br>The Vintage Collection</span><span>Directors' Treatment<br>Edit</span><span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span><span></span></div>
   <div class="sound-bg" style="left:0"></div>
-  <div class="player cover" data-vimeo="1003596387" data-auto style="left:0"></div>
+  <div class="player cover" data-vimeo="1003596387" data-auto data-start="12" style="left:0"></div>
   <div class="pane r">
     <div class="mega sec" style="font-size:8.6cqw;line-height:.9">Edit</div>
     <div class="body" style="left:3cqw;top:36%;width:80%">
@@ -409,7 +409,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <div class="rotate">Rotate your phone for the full view</div>
 
 <script>
-const VIDEO = new Set("l21 016 031 032 037 038 039 043 044 046 047 055 065 067 068 075 080 088 090 091 093 104 p16 112 118 126 096 099 103 106 108 109 110 113 115 119".split(" "));
+const VIDEO = new Set("121 l21 016 031 032 037 038 039 043 044 046 047 055 065 067 068 075 080 088 090 091 093 104 p16 112 118 126 096 099 103 106 108 109 110 113 115 119".split(" "));
 document.querySelectorAll("figure.f[data-m]").forEach(f => {
   if (f.querySelector(".m")) return;
   const id = f.dataset.m, m = document.createElement("div");
@@ -465,7 +465,7 @@ const FS_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strok
 function mountPlayer(p) {
   const auto = "auto" in p.dataset;
   const f = document.createElement("iframe");
-  f.src = `https://player.vimeo.com/video/${p.dataset.vimeo}?controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&autopause=1&playsinline=1${auto ? "&autoplay=1&muted=1&loop=1" : ""}`;
+  f.src = `https://player.vimeo.com/video/${p.dataset.vimeo}?controls=0&title=0&byline=0&portrait=0&badge=0&dnt=1&autopause=1&playsinline=1${auto ? "&autoplay=1&muted=1&loop=1" : ""}${p.dataset.start ? "#t=" + p.dataset.start + "s" : ""}`;
   f.allow = "autoplay; fullscreen; picture-in-picture";
   const ui = document.createElement("div"); ui.className = "ui";
   ui.innerHTML = '<span class="big">Play</span><div class="ctl"><span class="pp">Play</span><div class="bar"><span><i></i></span></div><span class="t">00:00</span>' + (auto ? '<span class="snd">Sound on</span>' : '') + '<span class="pfs" title="Fullscreen">' + FS_SVG + '</span></div>';
