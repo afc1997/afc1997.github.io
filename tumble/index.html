@@ -31,6 +31,10 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 .rh{position:absolute;left:0;right:0;top:2.2cqw;display:grid;grid-template-columns:repeat(4,1fr);font-size:.8cqw;line-height:1.35;letter-spacing:-.005em;z-index:6;pointer-events:none}
 .rh span{display:block;padding:0 3cqw 0 3cqw}
 .rh span:nth-child(2),.rh span:nth-child(4){padding-left:0}
+.fs{position:absolute;right:3cqw;top:0;width:1.35cqw;height:1.35cqw;padding:0;border:0;background:none;color:var(--ink,#111);cursor:pointer;pointer-events:auto;opacity:.85;transition:opacity .2s}
+.fs:hover{opacity:1}.fs svg{display:block;width:100%;height:100%}.fs .ex{display:none}
+:fullscreen .fs .en{display:none}:fullscreen .fs .ex{display:block}
+.ir .rh .fs,.full .rh .fs{color:#fff}
 .il .rh span:nth-child(-n+2), .ir .rh span:nth-child(n+3), .full .rh span{color:#fff}
 
 /* white text pane = the half that isn't image */
@@ -497,12 +501,23 @@ addEventListener("keydown", e => {
   else if (k === "Home") show(0); else if (k === "End") show(N - 1);
   else if (k === "f" || k === "F") {
     const d = document;
-    (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.())?.catch?.(()=>{});
+    toggleFS();
   }
+});
+function toggleFS() {
+  const d = document;
+  (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen?.())?.catch?.(()=>{});
+}
+const FS_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><g class="en"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></g><g class="ex"><path d="M5.5 1.5v4h-4M14.5 5.5h-4v-4M10.5 14.5v-4h4M1.5 10.5h4v4"/></g></svg>';
+if (document.documentElement.requestFullscreen) document.querySelectorAll(".rh").forEach(rh => {
+  const b = document.createElement("button"); b.className = "fs"; b.type = "button";
+  b.setAttribute("aria-label", "Toggle fullscreen"); b.title = "Fullscreen (F)"; b.innerHTML = FS_SVG;
+  b.addEventListener("click", e => { e.stopPropagation(); toggleFS(); });
+  rh.appendChild(b);
 });
 // click: left third goes back, anywhere else forward (links still work)
 addEventListener("click", e => {
-  if (e.target.closest("a, .player")) return;
+  if (e.target.closest("a, .player, .fs")) return;
   (e.clientX < innerWidth / 3 ? prev : next)(); dismiss();
 });
 // swipe
