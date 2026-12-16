@@ -240,10 +240,10 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
     <div class="shot"><figure class="f" data-m="wscan"></figure>
       <div class="meta"><span class="no">08</span></div>
       <div class="line">Its scan produces a 3D wireframe render of the traditional rug.</div></div>
-    <div class="shot"><figure class="f" data-m="whs"></figure>
+    <div class="shot"><figure class="f" data-m="whs3"></figure>
       <div class="meta"><span class="no">09</span></div>
       <div class="line">A traditional weaver stands before a large industrial machine.</div></div>
-    <div class="shot"><figure class="f" data-m="016"></figure>
+    <div class="shot"><figure class="f" data-m="whs"></figure>
       <div class="meta"><span class="no">10</span></div>
       <div class="line">In close-up, the machine comes to life, rapidly stitching new fibers into the rug. Thread shoots through the material, building a new pattern with each movement.</div></div>
   </div>
@@ -444,7 +444,7 @@ body{cursor:default;-webkit-user-select:none;user-select:none;touch-action:pan-y
 <div class="rotate">Rotate your phone for the full view</div>
 
 <script>
-const VIDEO = new Set("056 l21 016 031 032 037 038 039 043 044 046 047 055 065 067 068 075 080 088 090 091 093 104 p16 112 118 126 096 099 103 106 108 109 110 113 115 119 w07b wscan wtw whs".split(" "));
+const VIDEO = new Set("056 l21 016 031 032 037 038 039 043 044 046 047 055 065 067 068 075 080 088 090 091 093 104 p16 112 118 126 096 099 103 106 108 109 110 113 115 119 w07b wscan wtw whs whs3".split(" "));
 document.querySelectorAll("figure.f[data-m]").forEach(f => {
   if (f.querySelector(".m")) return;
   const id = f.dataset.m, m = document.createElement("div");
