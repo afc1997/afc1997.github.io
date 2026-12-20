@@ -8,7 +8,10 @@
 <meta name="claude:search" content="A private director's reel for client review, styled like a portfolio site's video player. A large video plays in the main area while a left sidebar lists every film with its thumbnail, number and type. White background, large light sans-serif titles, small grey labels and thin rules.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://i.vimeocdn.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
 <style>
 /* Light, after alexfischman.com/tumble: white paper, #111 ink, Inter Tight */
 :root{
@@ -156,77 +159,78 @@ const PAGE = {
           a Vimeo link (private ones with the hash work), a YouTube link,
           or a direct .mp4 URL. Leave "" and the film shows "Video coming soon".
    file:  where the master sits in Dropbox. For your reference only, not shown.
-   thumb: image in the thumbs/ folder next to this page. pos: optional crop, e.g. "top".
+   thumb: image name; the page loads thumbs/sm/NAME.webp (sidebar) and thumbs/lg/NAME.webp (player).
+          pos: optional crop, e.g. "top".
    recognition: optional list, shown as its own row.
    credits: kept for your reference; not shown on the page. */
 const FILMS = [
   { title:"Ad Council", sub:"Listening Is a Form of Love", type:"Commercial", year:"2025",
     file:"/AFC Full Library/AdCouncil_Listening_DC_H264.mp4", link:"https://vimeo.com/1072634041",
-    thumb:"thumbs/adcouncil-a.jpg", pos:"top",
+    thumb:"adcouncil-a", pos:"top",
     about:"Sound It Out's campaign on the power of listening as a way for parents and caregivers to support young people's mental health, built around real teens sharing what they wish their parents could hear.",
     credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Mika Altskan"],["Line Producer","Amalia Bradstreet"],["Production Design by","Katie Fleming"],["Production Company","Greenpoint Pictures"],["Agency","McCann"]],
     recognition:["Young Director Award — Winner, 2025","1.4 Awards, On The Cusp — Longlist, 2025"] },
 
   { title:"Corriendo Conmigo", sub:"Adidas", type:"Commercial", year:"2023",
     file:"/AFC Full Library/SofiaxAdidas_H264.mp4", link:"https://vimeo.com/800341334",
-    thumb:"thumbs/adidas-a.jpg",
+    thumb:"adidas-a",
     about:"A portrait of Peruvian long-distance runner Sofia Mamani, who trains side by side with her family across the Andean highlands.",
     credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Jesse Bronstein"],["Editing by","Ben Schwaeber"],["Color by","Cameron Marygold"],["Music by","Gavin Brivik"],["Sound Design","Romain Sturma"]],
     recognition:["Young Director Award — Finalist","1.4 Awards","Berlin Commercial Award — Shortlist"] },
 
   { title:"Neptune Dreams", sub:"films.dance", type:"Dance Film", year:"2021",
     file:"/AFC Full Library/Neptunes Dreams.mp4", link:"https://vimeo.com/656167638",
-    thumb:"thumbs/neptune-a.jpg",
+    thumb:"neptune-a",
     about:"Made for Jacob Jonas The Company's films.dance series. Shot in Neptune Township, NJ, it lives in the quiet, surreal moment between sleep and movement.",
     credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Gabriel Crawford Connelly"],["Edit by","Duke Nova"],["Choreography & Staging","Jonah Bokaer"],["Production Design by","Sophia Uehara"],["Music by","Gavin Brivik, Philip Daniel, Luanne Homzy"]] },
 
   { title:"Inca Rail", sub:"", type:"Commercial", year:"2025",
     file:"/AFC Full Library/Inca Rail vdirector MASTER.mp4", link:"https://vimeo.com/1106329190",
-    thumb:"thumbs/incarail-still.jpg",
+    thumb:"incarail-still",
     about:"",
     credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Fernando Cobian"],["Editing by","Chino Pinto"]] },
 
   { title:"Teeth", sub:"", type:"Documentary Short", year:"2021",
     file:"/AFC Full Library/Teeth.mp4", link:"https://vimeo.com/542652790",
-    thumb:"thumbs/teeth-a.jpg", pos:"top",
+    thumb:"teeth-a", pos:"top",
     about:"A year after COVID ravaged New York, Ikeem \"Teeth\" Jones reflects on his legacy as the city's best subway dancer.",
     credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Gabriel Crawford Connelly"],["Music by","Gavin Brivik"],["Production Company","Brickhead"]],
     recognition:["Vimeo Staff Pick","Young Director Award — Finalist","1.4 Awards","Berlin Commercial Award — Shortlist"] },
 
   { title:"JP Morgan Chase", sub:"Make Happen", type:"Commercial", year:"2023",
     file:"/AFC Full Library/jp_morgan_chase_|_make_happen_v2 (1080p).mp4", link:"https://vimeo.com/831584007",
-    thumb:"thumbs/chase-a.jpg",
+    thumb:"chase-a",
     about:"A cross-country collaboration with The Hudson Dusters on the cycle of investment in businesses big and small. Aired during the 2023 NBA Finals.",
     credits:[["Directed by","Alex Fischman Cárdenas, The Hudson Dusters"],["Cinematography by","Jesse Bronstein, Anthony Carella"],["Editing by","Jim Helton, Jasmine McCullough"],["Production Company","Greenpoint Pictures"],["Agency","Droga5"]] },
 
   { title:"Cheniere", sub:"Doing Our Part", type:"Commercial", year:"2024",
     file:"/AFC Full Library/Cheniere_DC7_Conform.mp4", link:"https://vimeo.com/1013237740",
-    thumb:"thumbs/cheniere-a.jpg",
+    thumb:"cheniere-a",
     about:"",
     credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Mika Aberra"],["Editing by","Ben Schwaeber"],["Music by","Paulo Gallo"],["Production Company","Greenpoint Pictures"]] },
 
   { title:"Levi's", sub:"Built to Last", type:"Commercial", year:"2025",
     file:"/AFC Full Library/Levis_60_v6_H264.mp4", link:"https://vimeo.com/1107521488",
-    thumb:"thumbs/levis-a.jpg",
+    thumb:"levis-a",
     about:"A guy with the worst luck in the world has a truly bad day. Despite it all, his Levi's look great.",
     credits:[["Directed by","Fisherman & Trout"],["Cinematography by","Jesse Bronstein"],["Editing by","Ben Schwaeber"],["Production Design by","Sophia Uehara"],["Sound Design","Nico Svetliza"],["VFX","Alfredo Benavides"]] },
 
   { title:"¡PIKA!", sub:"", type:"Narrative Short", year:"2025",
     file:"/AFC Full Library/Greatest Hits/¡PIKA! Trailer.mov", link:"https://vimeo.com/1238505828",
-    thumb:"thumbs/pika-a.jpg",
+    thumb:"pika-a",
     about:"A desperate man wakes up with an unbearable itch. Anxious to find a cure, he sets off on a nightmarish odyssey in search of relief.",
     credits:[["Directed by","Alex Fischman Cárdenas"],["Written by","Trout Cohen"],["Cinematography by","Mika Altskan"],["Production Design by","Renzo Bazan"],["Edit by","Ben Schwaeber"],["Music by","Daniel Brandt, Paulo Gallo"]] },
 
   { title:"T-Mobile", sub:"", type:"Commercial", year:"2022",
     file:"/AFC Full Library/TmobileDC_FinalConform.mp4", link:"https://vimeo.com/769262046",
-    thumb:"thumbs/tmobile-a.jpg",
+    thumb:"tmobile-a",
     about:"BIPOC entrepreneurs across Kansas City, Los Angeles, Seattle and New York reflect on what it means to run a small business in America: the challenges they face, the pride they carry, and the communities that rally behind them.",
     credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Jesse Bronstein"],["Editing by","Ben Schwaeber"],["Line Producer","Amalia Bradstreet"],["Production Company","Greenpoint Pictures"]],
     recognition:["AICP Awards — Nomination, Best New Director","Shots Awards — Nomination, Best New Director"] },
 
   { title:"Pure Leaf", sub:"Change the Game", type:"Commercial", year:"2026",
     file:"/AFC Full Library/PureLeaf/PureLeaf_ChangeTheGame_30_16x09_Conform005_YT.mp4", link:"",
-    thumb:"thumbs/pureleaf-still.jpg",
+    thumb:"pureleaf-still",
     about:"",
     credits:[["Directed by","Alex Fischman Cárdenas"]] }
 ];
@@ -234,7 +238,7 @@ const FILMS = [
 /* The last entry in the sidebar: your bio, opened like a film. */
 const ABOUT = {
   title:"Fisherman & Trout", sub:"About the directors",
-  thumb:"thumbs/about-thumb.jpg", photo:"thumbs/about-duo.jpg",
+  thumb:"about-thumb", photo:"about-duo",
   names:"Alex Fischman Cárdenas & Trout Cohen",
   bio:"Alex Fischman Cárdenas and Trout Cohen are a writer-director duo who met at a urinal on their first day at NYU. Since then, they've collaborated on narrative and commercial projects that blend surreal imagery with grounded human stories. Their films have been selected as Vimeo Staff Picks four times and screened at Clermont-Ferrand, Sitges, Raindance, AFI Fest, and Sundance twice. Their commercial work has earned nominations from AICP, the Shots Awards, the Young Director Award, and Young Guns 23."
 };
@@ -245,13 +249,16 @@ const ABOUT = {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const two = n => String(n).padStart(2,"0");
+  const sm = n => `thumbs/sm/${n}.webp`, lg = n => `thumbs/lg/${n}.webp`;
+  // Vimeo/YouTube only play on the real site (or locally); elsewhere, say so in the viewer.
+  const canEmbed = location.protocol === "file:" || /(^|\.)alexfischman\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 
   function parse(link){
     if(!link) return null;
     let m = link.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-z0-9]+))?/i);
     if(m){
       const h = m[2] || (link.match(/[?&]h=([a-z0-9]+)/i)||[])[1] || "";
-      return {kind:"frame", src:`https://player.vimeo.com/video/${m[1]}?autoplay=1${h?`&h=${h}`:""}&color=ffffff&title=0&byline=0&portrait=0&dnt=1`};
+      return {kind:"frame", src:`https://player.vimeo.com/video/${m[1]}?autoplay=1&playsinline=1${h?`&h=${h}`:""}&color=ffffff&title=0&byline=0&portrait=0&dnt=1`};
     }
     m = link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
     if(m) return {kind:"frame", src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1`};
@@ -275,15 +282,15 @@ const ABOUT = {
   /* sidebar */
   $("list").innerHTML = films.map(f => `
     <button class="item${f.bioEntry ? " bio" : ""}" data-i="${f.i}">
-      <span class="th">${f.thumb ? `<img src="${esc(f.thumb)}" alt="" style="object-position:${esc(f.pos||"center")}" onerror="this.remove()">` : ""}</span>
+      <span class="th">${f.thumb ? `<img src="${sm(f.thumb)}" alt="" width="600" height="338" decoding="async" ${f.i > 3 ? 'loading="lazy"' : ""} style="object-position:${esc(f.pos||"center")}" onerror="this.remove()">` : ""}</span>
       <span class="t"><span class="n">${f.no}</span>${esc(f.title)}</span>
       <span class="s">${esc([f.sub, f.type].filter(Boolean).join(" · "))}</span>
     </button>`).join("");
 
   function stage(f, autoplay){
     const box = $("video");
-    if(f.bioEntry){ box.innerHTML = `<img class="still" src="${esc(f.photo)}" alt="${esc(f.names)}">`; return; }
-    const img = f.thumb ? `<img src="${esc(f.thumb)}" alt="" style="object-position:${esc(f.pos||"center")}">` : "";
+    if(f.bioEntry){ box.innerHTML = `<img class="still" src="${lg(f.photo)}" alt="${esc(f.names)}" decoding="async">`; return; }
+    const img = f.thumb ? `<img src="${lg(f.thumb)}" alt="" fetchpriority="high" decoding="async" style="object-position:${esc(f.pos||"center")}">` : "";
     if(!f.v){
       box.innerHTML = `<div class="poster wait">${img}<span class="lab">Video coming soon</span></div>`;
       return;
@@ -294,8 +301,10 @@ const ABOUT = {
       return;
     }
     if(f.v.kind === "file"){
-      box.innerHTML = `<video src="${esc(f.v.src)}" ${f.thumb?`poster="${esc(f.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`;
+      box.innerHTML = `<video src="${esc(f.v.src)}" ${f.thumb?`poster="${lg(f.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`;
       box.querySelector("video").onended = () => { if(cur < films.length-1 && films[cur+1].v) go(cur+1); };
+    } else if(!canEmbed){
+      box.innerHTML = `<div class="poster wait">${img}<span class="lab">Plays at alexfischman.com/tumble-reel</span></div>`;
     } else {
       box.innerHTML = `<iframe src="${esc(f.v.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(f.title)}"></iframe>`;
     }
@@ -324,6 +333,8 @@ const ABOUT = {
     document.querySelectorAll(".item").forEach(b => b.setAttribute("aria-current", +b.dataset.i === cur));
     if(innerWidth > 900) document.querySelector(`.item[data-i="${cur}"]`)?.scrollIntoView({block:"nearest"});
     history.replaceState(null, "", "#" + f.slug);
+    const nx = films[cur+1];
+    if(nx) (window.requestIdleCallback || setTimeout)(() => { new Image().src = lg(nx.photo || nx.thumb); });
     document.title = `${f.title} — Tumble | Fisherman & Trout`;
   }
 
