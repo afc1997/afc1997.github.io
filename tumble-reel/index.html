@@ -71,6 +71,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .poster::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.2) 0,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 62%,rgba(0,0,0,.35) 100%)}
 .poster .lab{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:13px;color:#fff;padding:.75em 1.35em;border:1px solid rgba(255,255,255,.85);border-radius:99px;background:rgba(0,0,0,.15);backdrop-filter:blur(4px);white-space:nowrap;transition:background .3s}
 .poster:hover .lab{background:rgba(255,255,255,.12)}
+.poster .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:clamp(52px,5vw,72px);height:clamp(52px,5vw,72px);transition:transform .25s ease}
+.poster .play svg{display:block;width:100%;height:100%;overflow:visible}
+.poster .play circle{fill:rgba(0,0,0,.18);stroke:rgba(255,255,255,.9);stroke-width:1.5}
+.poster .play path{fill:#fff}
+.poster:hover .play{transform:translate(-50%,-50%) scale(1.06)}
+.item .th::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(0,0,0,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M10.5 8.5l7 4.5-7 4.5z' fill='%23fff'/%3E%3C/svg%3E") center/100% no-repeat;opacity:0;transition:opacity .2s}
+.item:hover .th::after{opacity:1}
+.item.bio .th::after{display:none}
 .poster.wait{cursor:default}
 .poster.wait .lab{border-color:rgba(255,255,255,.5);color:rgba(255,255,255,.85)}
 
@@ -287,7 +295,7 @@ const ABOUT = {
   /* sidebar */
   $("list").innerHTML = films.map(f => `
     <button class="item${f.bioEntry ? " bio" : ""}" data-i="${f.i}">
-      <span class="th">${f.thumb ? `<img src="${sm(f.thumb)}" alt="" width="600" height="338" decoding="async" ${f.i > 3 ? 'loading="lazy"' : ""} style="object-position:${esc(f.pos||"center")}" onerror="this.remove()">` : ""}</span>
+      <span class="th">${f.thumb ? `<img src="${sm(f.thumb)}" alt="" width="600" height="338" decoding="async" ${f.i > 3 ? 'fetchpriority="low"' : ""} style="object-position:${esc(f.pos||"center")}" onerror="this.remove()">` : ""}</span>
       <span class="t"><span class="n">${f.no}</span>${esc(f.title)}</span>
       <span class="s">${esc([f.sub, f.type].filter(Boolean).join(" · "))}</span>
     </button>`).join("");
@@ -313,7 +321,7 @@ const ABOUT = {
       vId = v.id;
       vReady = vimeoApi().then(() => {
         const p = new Vimeo.Player(vFrame);
-        p.on("ended", () => { const nx = films[cur+1]; if(nx && nx.v) go(cur+1); });
+        p.on("ended", () => { const nx = films[cur+1]; if(nx && nx.v) go(cur+1, true); });
         return p.ready().then(() => p);
       });
       vReady.catch(() => { vReady = null; vFrame?.remove(); vFrame = null; });
@@ -335,7 +343,7 @@ const ABOUT = {
     }
     if(!autoplay){
       pauseVimeo();
-      top.innerHTML = `<button class="poster" aria-label="Play ${esc(f.title)}">${img}<span class="lab">Play</span></button>`;
+      top.innerHTML = `<button class="poster" aria-label="Play ${esc(f.title)}">${img}<span class="play"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 21l18 11-18 11z"/></svg></span></button>`;
       top.firstElementChild.onclick = () => stage(f, true);
       return;
     }
@@ -359,7 +367,7 @@ const ABOUT = {
     pauseVimeo();
     if(f.v.kind === "file"){
       top.innerHTML = `<video src="${esc(f.v.src)}" ${f.thumb?`poster="${lg(f.thumb)}"`:""} controls playsinline autoplay preload="auto"></video>`;
-      top.querySelector("video").onended = () => { const nx = films[cur+1]; if(nx && nx.v) go(cur+1); };
+      top.querySelector("video").onended = () => { const nx = films[cur+1]; if(nx && nx.v) go(cur+1, true); };
     } else {
       top.innerHTML = `<iframe src="${esc(f.v.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(f.title)}"></iframe>`;
     }
@@ -393,9 +401,9 @@ const ABOUT = {
     document.title = `${f.title} — Tumble | Fisherman & Trout`;
   }
 
-  function go(i){
+  function go(i, play){
     if(i < 0 || i >= films.length) return;
-    show(i, true);
+    show(i, !!play);
     $("main").scrollTop = 0;
     if(innerWidth <= 900) scrollTo({top:0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
   }
@@ -418,6 +426,8 @@ const ABOUT = {
     const warm = () => vimeo(films[cur].v?.kind === "vimeo" ? films[cur].v : firstVimeo.v).catch(() => {});
     addEventListener("load", () => (window.requestIdleCallback || setTimeout)(warm, {timeout:1500}), {once:true});
   }
+  // Preload every large still after load, so any film opens instantly.
+  addEventListener("load", () => setTimeout(() => films.forEach(f => { const n = f.photo || f.thumb; if(n) new Image().src = lg(n); }), 300), {once:true});
   // Fetch a film's large still as soon as the pointer heads for it.
   $("list").addEventListener("pointerover", e => {
     const b = e.target.closest(".item"); if(!b || b.dataset.warm) return;
