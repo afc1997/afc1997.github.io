@@ -62,24 +62,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .3s}
 .poster:hover img{opacity:1}
 .poster::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.2) 0,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 62%,rgba(0,0,0,.35) 100%)}
-.poster .lab{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:clamp(13px,1.1vw,16px);color:#fff;padding:.75em 1.35em;border:1px solid rgba(255,255,255,.85);border-radius:99px;background:rgba(0,0,0,.15);backdrop-filter:blur(4px);white-space:nowrap;transition:background .3s}
+.poster .lab{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:13px;color:#fff;padding:.75em 1.35em;border:1px solid rgba(255,255,255,.85);border-radius:99px;background:rgba(0,0,0,.15);backdrop-filter:blur(4px);white-space:nowrap;transition:background .3s}
 .poster:hover .lab{background:rgba(255,255,255,.12)}
 .poster.wait{cursor:default}
 .poster.wait .lab{border-color:rgba(255,255,255,.5);color:rgba(255,255,255,.85)}
 
 /* title bar: number — title — type/year */
-.bar{display:grid;grid-template-columns:clamp(110px,16vw,200px) minmax(0,1fr) minmax(max-content,auto);align-items:baseline;gap:0 clamp(20px,3vw,48px);margin:0 var(--gutter);padding:clamp(14px,1.6vw,22px) 0;border-bottom:1px solid var(--fg)}
+.bar{display:grid;grid-template-columns:clamp(110px,16vw,200px) minmax(0,1fr) minmax(max-content,auto);align-items:baseline;font-size:13px;gap:0 clamp(20px,3vw,48px);margin:0 var(--gutter);padding:clamp(14px,1.6vw,22px) 0;border-bottom:1px solid var(--fg)}
 .bar-num,.bar-year{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bar-num{color:var(--fg)}
 .bar-year{text-align:right;white-space:nowrap}
-.bar h1{font-weight:400;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.02em;line-height:1.15}
+.bar h1{font-weight:400;font-size:13px;letter-spacing:0;line-height:1.35}
 
 /* rows: label — content */
 .row{display:grid;grid-template-columns:clamp(110px,16vw,200px) minmax(0,620px) 1fr;gap:0 clamp(20px,3vw,48px);margin:0 var(--gutter);padding:clamp(16px,2vw,24px) 0;border-top:1px solid var(--border);align-items:start}
 #details .row:first-child{border-top:0}
-.row-label{font-size:13px;color:var(--muted);padding-top:3px}
-.row-content{font-size:clamp(16px,1.3vw,19px);line-height:1.28;letter-spacing:-.015em;text-wrap:pretty}
-.row-content p+p{margin-top:.6em}
+.row-label{font-size:13px;color:var(--muted)}
+.row-content{font-size:13px;line-height:1.45;text-wrap:pretty}
+.row-content p+p{margin-top:.35em}
 .foot{display:grid;grid-template-columns:1fr auto;gap:16px;margin:clamp(40px,6vh,80px) var(--gutter) 0;padding:12px 0 32px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
 
 /* phones and narrow tablets: one column, film list under the player */
@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
     <div id="details"></div>
 
     <footer class="foot">
-      <span id="contact"></span>
+      <a id="contact" href="https://alexfischman.com"></a>
       <span>Shared privately for review</span>
     </footer>
   </main>
@@ -148,7 +148,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
    ===================================================================== */
 
 const PAGE = {
-  contact: "alexfischmancardenas@gmail.com"
+  website: "alexfischman.com"
 };
 
 /* One entry per film, in viewing order.
@@ -167,18 +167,31 @@ const FILMS = [
     credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Mika Altskan"],["Line Producer","Amalia Bradstreet"],["Production Design by","Katie Fleming"],["Production Company","Greenpoint Pictures"],["Agency","McCann"]],
     recognition:["Young Director Award — Winner, 2025","1.4 Awards, On The Cusp — Longlist, 2025"] },
 
-  { title:"Neptune Dreams", sub:"films.dance", type:"Dance Film", year:"2021",
-    file:"/AFC Full Library/Neptunes Dreams.mp4", link:"https://vimeo.com/656167638",
-    thumb:"thumbs/neptune-a.jpg",
-    about:"Made for Jacob Jonas The Company's films.dance series. Shot in Neptune Township, NJ, it lives in the quiet, surreal moment between sleep and movement.",
-    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Gabriel Crawford Connelly"],["Edit by","Duke Nova"],["Choreography & Staging","Jonah Bokaer"],["Production Design by","Sophia Uehara"],["Music by","Gavin Brivik, Philip Daniel, Luanne Homzy"]] },
-
   { title:"Corriendo Conmigo", sub:"Adidas", type:"Commercial", year:"2023",
     file:"/AFC Full Library/SofiaxAdidas_H264.mp4", link:"https://vimeo.com/800341334",
     thumb:"thumbs/adidas-a.jpg",
     about:"A portrait of Peruvian long-distance runner Sofia Mamani, who trains side by side with her family across the Andean highlands.",
     credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Jesse Bronstein"],["Editing by","Ben Schwaeber"],["Color by","Cameron Marygold"],["Music by","Gavin Brivik"],["Sound Design","Romain Sturma"]],
     recognition:["Young Director Award — Finalist","1.4 Awards","Berlin Commercial Award — Shortlist"] },
+
+  { title:"Neptune Dreams", sub:"films.dance", type:"Dance Film", year:"2021",
+    file:"/AFC Full Library/Neptunes Dreams.mp4", link:"https://vimeo.com/656167638",
+    thumb:"thumbs/neptune-a.jpg",
+    about:"Made for Jacob Jonas The Company's films.dance series. Shot in Neptune Township, NJ, it lives in the quiet, surreal moment between sleep and movement.",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Gabriel Crawford Connelly"],["Edit by","Duke Nova"],["Choreography & Staging","Jonah Bokaer"],["Production Design by","Sophia Uehara"],["Music by","Gavin Brivik, Philip Daniel, Luanne Homzy"]] },
+
+  { title:"Inca Rail", sub:"", type:"Commercial", year:"2025",
+    file:"/AFC Full Library/Inca Rail vdirector MASTER.mp4", link:"https://vimeo.com/1106329190",
+    thumb:"thumbs/incarail-still.jpg",
+    about:"",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Fernando Cobian"],["Editing by","Chino Pinto"]] },
+
+  { title:"Teeth", sub:"", type:"Documentary Short", year:"2021",
+    file:"/AFC Full Library/Teeth.mp4", link:"https://vimeo.com/542652790",
+    thumb:"thumbs/teeth-a.jpg", pos:"top",
+    about:"A year after COVID ravaged New York, Ikeem \"Teeth\" Jones reflects on his legacy as the city's best subway dancer.",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Gabriel Crawford Connelly"],["Music by","Gavin Brivik"],["Production Company","Brickhead"]],
+    recognition:["Vimeo Staff Pick","Young Director Award — Finalist","1.4 Awards","Berlin Commercial Award — Shortlist"] },
 
   { title:"JP Morgan Chase", sub:"Make Happen", type:"Commercial", year:"2023",
     file:"/AFC Full Library/jp_morgan_chase_|_make_happen_v2 (1080p).mp4", link:"https://vimeo.com/831584007",
@@ -191,12 +204,6 @@ const FILMS = [
     thumb:"thumbs/cheniere-a.jpg",
     about:"",
     credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Mika Aberra"],["Editing by","Ben Schwaeber"],["Music by","Paulo Gallo"],["Production Company","Greenpoint Pictures"]] },
-
-  { title:"Inca Rail", sub:"", type:"Commercial", year:"2025",
-    file:"/AFC Full Library/Inca Rail vdirector MASTER.mp4", link:"https://vimeo.com/1106329190",
-    thumb:"thumbs/incarail-still.jpg",
-    about:"",
-    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography by","Fernando Cobian"],["Editing by","Chino Pinto"]] },
 
   { title:"Levi's", sub:"Built to Last", type:"Commercial", year:"2025",
     file:"/AFC Full Library/Levis_60_v6_H264.mp4", link:"https://vimeo.com/1107521488",
@@ -262,7 +269,7 @@ const ABOUT = {
   films.push({...ABOUT, i:filmCount, no:"", bioEntry:true, slug:"about", type:"", year:""});
   let cur = 0;
 
-  $("contact").textContent = PAGE.contact;
+  $("contact").textContent = PAGE.website; $("contact").href = "https://" + PAGE.website;
   $("count").textContent = two(filmCount);
 
   /* sidebar */
@@ -296,7 +303,7 @@ const ABOUT = {
 
   function details(f){
     const rows = [];
-    if(f.bioEntry) return [["About", `<p>${esc(f.bio)}</p>`], ["Contact", `<p>${esc(PAGE.contact)}</p>`]]
+    if(f.bioEntry) return [["About", `<p>${esc(f.bio)}</p>`]]
       .map(([l,c]) => `<section class="row"><span class="row-label">${l}</span><div class="row-content">${c}</div></section>`).join("");
     if(f.about) rows.push(["About", `<p>${esc(f.about)}</p>`]);
     if(f.recognition?.length) rows.push(["Recognition", f.recognition.map(r => `<p>${esc(r)}</p>`).join("")]);
