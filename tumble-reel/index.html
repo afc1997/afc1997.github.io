@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected Work — Tumble</title>
+<meta name="claude:search" content="A private director's reel page for client review, in the style of a Wiredrive presentation. Visitors watch a large video player and pick films from an index of thumbnails below it. Minimal white layout with very large light sans-serif headings and a small running header.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* Same tokens as alexfischman.com/tumble */
+:root{
+  --paper:#ffffff;
+  --ink:#111111;
+  --mute:#8a8a8a;
+  --rule:#e6e6e6;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --pad:clamp(16px,3vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{all:unset;cursor:pointer}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* running head: 4 columns, as in the deck */
+.rh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:clamp(18px,2.2vw,32px) var(--pad) 0;font-size:13px;line-height:1.35;letter-spacing:-.005em}
+.rh span{padding-right:16px}
+.rh .r{text-align:right;padding-right:0;color:var(--mute);font-variant-numeric:tabular-nums}
+@media (max-width:700px){.rh{grid-template-columns:1fr 1fr;row-gap:10px}.rh span:nth-child(3){display:none}.rh .r{grid-column:2}}
+
+/* title */
+.mega{font-weight:300;letter-spacing:-.055em;line-height:.86;font-size:clamp(56px,10.4vw,168px);padding:clamp(40px,7vw,110px) var(--pad) clamp(28px,4vw,56px);margin-left:-.04em}
+.lede{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--pad) clamp(28px,4vw,56px);font-size:clamp(16px,1.3vw,19px);line-height:1.25;letter-spacing:-.015em}
+.lede p{grid-column:3/5;text-wrap:pretty;max-width:46ch}
+@media (max-width:700px){.lede p{grid-column:1/5}}
+</style>
+</head>
+<body>
+
+<header class="rh">
+  <span>Tumble<br>The Vintage Collection</span>
+  <span>Selected Work<br><span id="rhTitle" style="padding:0"></span></span>
+  <span>Alex Fischman Cárdenas<br>&amp; Trout Cohen</span>
+  <span class="r" id="rhCount"></span>
+</header>
+
+<h1 class="mega">Selected work</h1>
+<div class="lede"><p id="note"></p></div>
+
+<style>
+/* player — black field, pill play, hairline bar (deck's .player) */
+.screen{position:relative;margin:0 var(--pad);aspect-ratio:16/9;background:#000;overflow:hidden;color:#fff}
+.screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen.vimeo iframe{pointer-events:none}
+.facade{position:absolute;inset:0;cursor:pointer;display:block}
+.facade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .3s}
+.facade:hover img{opacity:1}
+.facade::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.28) 0,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 62%,rgba(0,0,0,.42) 100%)}
+.pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;font:400 clamp(13px,1.1vw,16px)/1 var(--sans);color:#fff;padding:.8em 1.4em;border:1px solid rgba(255,255,255,.85);border-radius:99px;background:rgba(0,0,0,.18);backdrop-filter:blur(4px);transition:opacity .3s,background .3s}
+.facade:hover .pill{background:rgba(255,255,255,.12)}
+.cap{position:absolute;left:clamp(14px,1.6vw,24px);right:clamp(14px,1.6vw,24px);bottom:clamp(12px,1.4vw,22px);z-index:3;display:flex;justify-content:space-between;gap:16px;font-size:13px;color:rgba(255,255,255,.8);pointer-events:none}
+@media (max-width:600px){.cap span+span{display:none}}
+.ui{position:absolute;inset:0;z-index:2;cursor:pointer}
+.ctl{position:absolute;left:clamp(14px,1.6vw,24px);right:clamp(14px,1.6vw,24px);bottom:clamp(12px,1.4vw,22px);z-index:4;display:flex;align-items:center;gap:18px;font:400 13px/1 var(--sans);color:#fff;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s}
+.screen:hover .ctl,.screen.paused .ctl{opacity:1}
+.bar{flex:1;height:22px;display:flex;align-items:center;cursor:pointer}
+.bar span{position:relative;display:block;width:100%;height:1px;background:rgba(255,255,255,.35)}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff}
+.ctl button{flex:none}
+.ctl svg{display:block;width:16px;height:16px}
+.empty{position:absolute;inset:0;background:#ececec;color:var(--mute);display:flex;align-items:flex-end;padding:clamp(14px,1.6vw,24px);font-size:13px}
+.screen:fullscreen{aspect-ratio:auto;margin:0}
+
+/* now playing — meta with ink rule, as in the deck's shot list */
+.now{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto 1fr;gap:0 0;margin:clamp(14px,1.6vw,24px) var(--pad) 0;padding-top:10px;border-top:1px solid var(--ink);font-size:13px;line-height:1.3}
+.now .no{font-variant-numeric:tabular-nums}
+.now h2{grid-column:2/3;grid-row:1;font-weight:400;font-size:13px}
+.now .spec{grid-column:2/3;grid-row:2;color:var(--mute)}
+.now .txt{grid-column:3/5;grid-row:1/4;font-size:clamp(16px,1.12vw,18px);line-height:1.26;letter-spacing:-.018em;max-width:52ch;text-wrap:pretty}
+.now dl{grid-column:3/5;display:grid;grid-template-columns:max-content 1fr;gap:2px 16px;margin-top:14px;font-size:13px;line-height:1.35;letter-spacing:0}
+.now dt{color:var(--mute)}
+.now .nav{grid-column:1/2;grid-row:3;display:flex;gap:16px;align-self:end;color:var(--mute)}
+.now .nav button:hover{color:var(--ink)}
+.now .nav button[disabled]{opacity:.35;pointer-events:none}
+@media (max-width:700px){
+  .now{grid-template-columns:3em 1fr}
+  .now h2,.now .spec{grid-column:2}
+  .now .txt,.now dl{grid-column:1/3;grid-row:auto;margin-top:14px}
+  .now .nav{grid-column:1/3;grid-row:auto;margin-top:14px}
+}
+</style>
+
+<main>
+  <div class="screen" id="screen"></div>
+  <section class="now" id="now" aria-live="polite"></section>
+</main>
+
+<style>
+/* index of films — deck's .shots grid */
+.idx{padding:clamp(56px,7vw,110px) var(--pad) 0}
+.idx h3{font-weight:300;font-size:clamp(32px,4.4vw,72px);letter-spacing:-.04em;line-height:.95;margin-bottom:clamp(24px,3vw,44px)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(16px,2vw,32px)}
+@media (max-width:900px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.shots{grid-template-columns:minmax(0,1fr)}}
+.shot{display:block;text-align:left;width:100%}
+.shot .m{position:relative;aspect-ratio:16/9;background:#ececec;overflow:hidden}
+.shot .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .3s}
+.shot:hover .m img{transform:scale(1.03)}
+.shot .meta{margin-top:12px;padding-top:8px;border-top:1px solid var(--rule);font-size:13px;line-height:1.3;display:grid;grid-template-columns:2.6em 1fr;transition:border-color .3s}
+.shot .no{font-variant-numeric:tabular-nums;color:var(--mute)}
+.shot .spec{grid-column:2;color:var(--mute)}
+.shot:hover .meta,.shot[aria-current="true"] .meta{border-top-color:var(--ink)}
+.shot[aria-current="true"] .no{color:var(--ink)}
+.shot[aria-current="true"] .m::after{content:"Now playing";position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;z-index:2}
+.shot[aria-current="true"] .m::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
+
+footer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:clamp(72px,9vw,140px) var(--pad) 24px;font-size:13px;line-height:1.35}
+footer .r{grid-column:4;text-align:right;color:var(--mute)}
+footer .m2{color:var(--mute)}
+@media (max-width:700px){footer{grid-template-columns:1fr 1fr;row-gap:10px}footer .r{grid-column:2}}
+</style>
+
+<section class="idx">
+  <h3>Index</h3>
+  <div class="shots" id="shots"></div>
+</section>
+
+<style>
+/* about — split like the deck: text half, image half */
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(16px,2vw,32px);margin-top:clamp(72px,9vw,140px);padding:0 var(--pad)}
+.about .t{padding-top:clamp(8px,1vw,16px);border-top:1px solid var(--ink)}
+.about h3{font-weight:300;font-size:clamp(32px,4.4vw,72px);letter-spacing:-.04em;line-height:.95;margin:clamp(20px,3vw,48px) 0 clamp(24px,3vw,44px)}
+.about p{font-size:clamp(16px,1.3vw,19px);line-height:1.3;letter-spacing:-.015em;max-width:40ch;text-wrap:pretty}
+.about .lbl{font-size:13px;color:var(--mute)}
+.about figure{margin:0;background:#1a1410;aspect-ratio:635/1000;justify-self:end;width:100%;overflow:hidden}
+.about img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:700px){.about{grid-template-columns:minmax(0,1fr);row-gap:28px}.about figure{max-height:none}}
+</style>
+
+<section class="about" id="about">
+  <div class="t">
+    <span class="lbl">Fisherman &amp; Trout</span>
+    <h3>About</h3>
+    <p>Alex Fischman Cárdenas and Trout Cohen are a writer-director duo who met at a urinal on their first day at NYU. Since then, they've collaborated on narrative and commercial projects that blend surreal imagery with grounded human stories. Their films have been selected as Vimeo Staff Picks four times and screened at Clermont-Ferrand, Sitges, Raindance, AFI Fest, and Sundance twice. Their commercial work has earned nominations from AICP, the Shots Awards, the Young Director Award, and Young Guns 23.</p>
+  </div>
+  <figure><img src="thumbs/about-duo.jpg" alt="Alex Fischman Cárdenas and Trout Cohen seated on a sofa in a dim, wood-panelled room"></figure>
+</section>
+
+<footer>
+  <span>Thank you</span>
+  <span class="m2" id="contact"></span>
+  <span class="m2">Shared privately for review</span>
+  <span class="r">← → to navigate</span>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT HERE — everything on the page comes from these two blocks.
+   ===================================================================== */
+
+const PAGE = {
+  note: "A few of our films, chosen with The Vintage Collection in mind.",
+  contact: "alexfischmancardenas@gmail.com"
+};
+
+/* One entry per film, in viewing order.
+   link:  Dropbox file link (in Dropbox: Share › Copy link, set to "Anyone with the link"),
+          a Vimeo link (private ones with the hash work), a YouTube link,
+          or a direct .mp4 URL. Leave "" and the film shows "Video coming soon".
+   file:  where the master sits in Dropbox. For your reference only, not shown.
+   thumb: image in the thumbs/ folder next to this page. pos: optional crop, e.g. "top".
+   credits: rows shown under the description, in order. */
+const FILMS = [
+  { title:"Ad Council", spec:"Listening Is a Form of Love · Commercial, 2025",
+    file:"/AFC Full Library/AdCouncil_Listening_DC_H264.mp4", link:"",
+    thumb:"thumbs/adcouncil-a.jpg", pos:"top",
+    description:"Sound It Out's campaign on the power of listening as a way for parents and caregivers to support young people's mental health, built around real teens sharing what they wish their parents could hear.",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography","Mika Altskan"],["Production Design","Katie Fleming"],["Agency","McCann"],["Recognition","Young Director Award, Winner 2025"]] },
+
+  { title:"Neptune Dreams", spec:"Dance film, 2021",
+    file:"/AFC Full Library/Neptunes Dreams.mp4", link:"",
+    thumb:"thumbs/neptune-a.jpg",
+    description:"Made for Jacob Jonas The Company's films.dance series. Shot in Neptune Township, NJ, it lives in the quiet, surreal moment between sleep and movement.",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography","Gabriel Crawford Connelly"],["Choreography & Staging","Jonah Bokaer"],["Production Design","Sophia Uehara"]] },
+
+  { title:"Corriendo Conmigo", spec:"Adidas · Commercial, 2023",
+    file:"/AFC Full Library/SofiaxAdidas_H264.mp4", link:"",
+    thumb:"thumbs/adidas-a.jpg",
+    description:"A portrait of Peruvian long-distance runner Sofia Mamani, who trains side by side with her family across the Andean highlands.",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography","Jesse Bronstein"],["Editing","Ben Schwaeber"],["Music","Gavin Brivik"],["Recognition","Young Director Award, Finalist"]] },
+
+  { title:"JP Morgan Chase", spec:"Make Happen · Commercial, 2023",
+    file:"/AFC Full Library/jp_morgan_chase_|_make_happen_v2 (1080p).mp4", link:"",
+    thumb:"thumbs/chase-a.jpg",
+    description:"A cross-country collaboration with The Hudson Dusters on the cycle of investment in businesses big and small. Aired during the 2023 NBA Finals.",
+    credits:[["Directed by","Alex Fischman Cárdenas, The Hudson Dusters"],["Cinematography","Jesse Bronstein, Anthony Carella"],["Agency","Droga5"]] },
+
+  { title:"Cheniere", spec:"Doing Our Part · Commercial, 2024",
+    file:"/AFC Full Library/Cheniere_DC7_Conform.mp4", link:"",
+    thumb:"thumbs/cheniere-a.jpg",
+    description:"",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography","Mika Aberra"],["Editing","Ben Schwaeber"],["Music","Paulo Gallo"]] },
+
+  { title:"Inca Rail", spec:"Commercial, 2025",
+    file:"/AFC Full Library/Inca Rail vdirector MASTER.mp4", link:"",
+    thumb:"thumbs/incarail-still.jpg",
+    description:"",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography","Fernando Cobian"],["Editing","Chino Pinto"]] },
+
+  { title:"Levi's", spec:"Built to Last · Commercial, 2025",
+    file:"/AFC Full Library/Levis_60_v6_H264.mp4", link:"",
+    thumb:"thumbs/levis-a.jpg",
+    description:"A guy with the worst luck in the world has a truly bad day. Despite it all, his Levi's look great.",
+    credits:[["Directed by","Fisherman & Trout"],["Cinematography","Jesse Bronstein"],["Editing","Ben Schwaeber"],["Production Design","Sophia Uehara"]] },
+
+  { title:"¡PIKA!", spec:"Trailer · Narrative short, 2025",
+    file:"/AFC Full Library/Greatest Hits/¡PIKA! Trailer.mov", link:"",
+    thumb:"thumbs/pika-a.jpg",
+    description:"A desperate man wakes up with an unbearable itch. Anxious to find a cure, he sets off on a nightmarish odyssey in search of relief.",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Written by","Trout Cohen"],["Cinematography","Mika Altskan"],["Production Design","Renzo Bazan"]] },
+
+  { title:"T-Mobile", spec:"Commercial, 2022",
+    file:"/AFC Full Library/TmobileDC_FinalConform.mp4", link:"",
+    thumb:"thumbs/tmobile-a.jpg",
+    description:"BIPOC entrepreneurs in Kansas City, Los Angeles, Seattle and New York reflect on what it means to run a small business in America.",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Cinematography","Jesse Bronstein"],["Editing","Ben Schwaeber"],["Recognition","AICP & Shots, Best New Director nominations"]] },
+
+  { title:"Pure Leaf", spec:"Change the Game · Commercial, 2026",
+    file:"/AFC Full Library/PureLeaf/PureLeaf_ChangeTheGame_30_16x09_Conform005_YT.mp4", link:"",
+    thumb:"",
+    description:"",
+    credits:[["Directed by","Alex Fischman Cárdenas"]] }
+];
+
+/* ===================================================================== */
+
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const two = n => String(n).padStart(2,"0");
+  const mmss = x => `${two(Math.floor((x||0)/60))}:${two(Math.floor((x||0)%60))}`;
+
+  function parse(link){
+    if(!link) return null;
+    let m = link.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-z0-9]+))?/i);
+    if(m){
+      const h = m[2] || (link.match(/[?&]h=([a-z0-9]+)/i)||[])[1] || "";
+      return {kind:"vimeo", id:m[1], h,
+        src:`https://player.vimeo.com/video/${m[1]}?${h?`h=${h}&`:""}controls=0&title=0&byline=0&portrait=0&dnt=1&autoplay=1`,
+        thumb:`https://vumbnail.com/${m[1]}.jpg`};
+    }
+    m = link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+    if(m) return {kind:"youtube", id:m[1],
+      src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1`,
+      thumb:`https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg`};
+    // Dropbox file link (Share > Copy link): play the file itself, not Dropbox's page
+    if(/dropbox\.com\/(scl\/fi|s)\//i.test(link)){
+      const u = new URL(link); u.searchParams.delete("dl"); u.searchParams.set("raw","1");
+      return {kind:"file", src:u.toString()};
+    }
+    if(/\.(mp4|webm|mov|m4v)(\?|$)/i.test(link)) return {kind:"file", src:link};
+    return null;
+  }
+
+  const films = FILMS.map((f,i) => {
+    const v = parse(f.link);
+    return {...f, i, no:two(i+1), v, img: f.thumb || v?.thumb || "",
+      slug:(f.title||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || `film-${i+1}`};
+  });
+  let cur = 0, vp = null, vimeoApi = null;
+
+  $("note").textContent = PAGE.note;
+  $("contact").textContent = PAGE.contact;
+
+  /* index */
+  $("shots").innerHTML = films.map(f => `
+    <button class="shot" data-i="${f.i}">
+      <div class="m">${f.img ? `<img src="${esc(f.img)}" alt="" style="object-position:${esc(f.pos||"center")}" onerror="this.remove()">` : ""}</div>
+      <div class="meta"><span class="no">${f.no}</span><span>${esc(f.title)}</span><span class="spec">${esc(f.spec)}</span></div>
+    </button>`).join("");
+
+  const loadVimeo = () => vimeoApi || (vimeoApi = new Promise((res, rej) => {
+    const t = document.createElement("script");
+    t.src = "https://player.vimeo.com/api/player.js"; t.onload = res; t.onerror = rej;
+    document.head.appendChild(t);
+  }));
+
+  const icons = {
+    on:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5"/></svg>',
+    off:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11 6l4 4M15 6l-4 4"/></svg>',
+    fs:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4"/></svg>'
+  };
+
+  function poster(f){
+    const scr = $("screen");
+    scr.className = "screen";
+    const pic = f.img ? `<img src="${esc(f.img)}" alt="" style="object-position:${esc(f.pos||"center")}" onerror="this.remove()">` : "";
+    if(!f.v){
+      scr.innerHTML = f.img
+        ? `<div class="facade" style="cursor:default">${pic}<span class="pill" style="pointer-events:none">Video coming soon</span></div>
+           <div class="cap"><span>${f.no}&nbsp;&nbsp;${esc(f.title)}</span><span>${esc(f.spec)}</span></div>`
+        : `<div class="empty">${f.no}&nbsp;&nbsp;${esc(f.title)} — video coming soon</div>`;
+      return;
+    }
+    scr.innerHTML = `<button class="facade" aria-label="Play ${esc(f.title)}">
+        ${pic}
+        <span class="pill">Play</span></button>
+      <div class="cap"><span>${f.no}&nbsp;&nbsp;${esc(f.title)}</span><span>${esc(f.spec)}</span></div>`;
+    scr.querySelector(".facade").onclick = () => play(f);
+  }
+
+  async function play(f){
+    const scr = $("screen"), v = f.v;
+    if(vp){ try{ vp.destroy(); }catch(e){} vp = null; }
+
+    if(v.kind === "file"){
+      scr.className = "screen";
+      scr.innerHTML = `<video src="${esc(v.src)}" ${f.img?`poster="${esc(f.img)}"`:""} controls playsinline autoplay preload="metadata"></video>`;
+      const vid = scr.querySelector("video");
+      vid.onended = () => { if(cur < films.length-1 && films[cur+1].v) show(cur+1, true); };
+      return;
+    }
+    if(v.kind === "youtube"){
+      scr.className = "screen";
+      scr.innerHTML = `<iframe src="${esc(v.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(f.title)}"></iframe>`;
+      return;
+    }
+
+    // Vimeo with the deck's own minimal controls
+    scr.className = "screen vimeo";
+    scr.innerHTML = `<iframe src="${esc(v.src)}" allow="autoplay; fullscreen; picture-in-picture" title="${esc(f.title)}"></iframe>
+      <div class="ui" aria-hidden="true"></div>
+      <span class="pill" style="opacity:0">Play</span>
+      <div class="ctl">
+        <span class="t">00:00</span>
+        <span class="bar" role="slider" aria-label="Seek"><span><i></i></span></span>
+        <span class="d">00:00</span>
+        <button class="snd" aria-label="Sound">${icons.on}</button>
+        <button class="pfs" aria-label="Fullscreen">${icons.fs}</button>
+      </div>`;
+    try{ await loadVimeo(); }catch(e){
+      // API blocked: fall back to Vimeo's own controls
+      scr.className = "screen";
+      scr.querySelector("iframe").src = v.src.replace("controls=0","controls=1");
+      scr.querySelectorAll(".ui,.ctl,.pill").forEach(n => n.remove());
+      return;
+    }
+    if(films[cur] !== f) return;
+    const p = vp = new Vimeo.Player(scr.querySelector("iframe"));
+    const $t = scr.querySelector(".t"), $d = scr.querySelector(".d"), $i = scr.querySelector(".bar i"),
+          $bar = scr.querySelector(".bar"), $snd = scr.querySelector(".snd"), $pill = scr.querySelector(".pill");
+    let dur = 0, muted = false;
+    p.getDuration().then(d => { dur = d; $d.textContent = mmss(d); });
+    p.on("timeupdate", e => { $t.textContent = mmss(e.seconds); $i.style.width = (e.percent*100)+"%"; });
+    p.on("play",  () => { scr.classList.remove("paused"); $pill.style.opacity = 0; });
+    p.on("pause", () => { scr.classList.add("paused"); $pill.style.opacity = 1; });
+    p.on("ended", () => { if(cur < films.length-1 && films[cur+1].v) show(cur+1, true); });
+    scr.querySelector(".ui").onclick = () => p.getPaused().then(x => x ? p.play() : p.pause());
+    $bar.onclick = e => { const r = $bar.getBoundingClientRect(); if(dur) p.setCurrentTime(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*dur); };
+    $snd.onclick = () => { muted = !muted; p.setMuted(muted); $snd.innerHTML = muted ? icons.off : icons.on; };
+    scr.querySelector(".pfs").onclick = () => {
+      if(document.fullscreenElement) document.exitFullscreen();
+      else (scr.requestFullscreen || scr.webkitRequestFullscreen)?.call(scr);
+    };
+  }
+
+  function show(i, autoplay){
+    if(i < 0 || i >= films.length) return;
+    if(vp){ try{ vp.destroy(); }catch(e){} vp = null; }
+    cur = i;
+    const f = films[cur];
+
+    autoplay && f.v ? play(f) : poster(f);
+
+    $("now").innerHTML = `
+      <span class="no">${f.no}</span>
+      <h2>${esc(f.title)}</h2>
+      ${f.spec ? `<span class="spec">${esc(f.spec)}</span>` : ""}
+      <div class="nav">
+        <button id="prev" ${cur===0?"disabled":""}>Previous</button>
+        <button id="next" ${cur===films.length-1?"disabled":""}>Next</button>
+      </div>
+      ${f.description || f.credits?.length ? `<div class="txt">${esc(f.description)}
+        ${f.credits?.length ? `<dl>${f.credits.map(([k,v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}</div>` : ""}`;
+    $("prev").onclick = () => show(cur-1, true);
+    $("next").onclick = () => show(cur+1, true);
+
+    $("rhTitle").textContent = f.title;
+    $("rhCount").textContent = `${f.no} / ${two(films.length)}`;
+    document.querySelectorAll(".shot").forEach(b => b.setAttribute("aria-current", +b.dataset.i === cur));
+    history.replaceState(null, "", "#" + f.slug);
+  }
+
+  $("shots").addEventListener("click", e => {
+    const b = e.target.closest(".shot"); if(!b) return;
+    show(+b.dataset.i, true);
+    $("screen").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block:"center"});
+  });
+
+  addEventListener("keydown", e => {
+    if(e.target.closest("input,textarea")) return;
+    if(e.key === "ArrowRight") show(cur+1, true);
+    if(e.key === "ArrowLeft")  show(cur-1, true);
+    if(e.key === "f" || e.key === "F") $("screen").querySelector(".pfs")?.click();
+  });
+
+  // Open on one film with alexfischman.com/tumble-reel#film-slug
+  const start = films.findIndex(f => "#"+f.slug === location.hash);
+  show(start < 0 ? 0 : start, false);
+}
+</script>
+</body>
+</html>
