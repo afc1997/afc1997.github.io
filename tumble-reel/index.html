@@ -49,6 +49,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .item:hover .th img,.item[aria-current="true"] .th img{opacity:1}
 .item:hover .n,.item[aria-current="true"] .n,.item:hover .s,.item[aria-current="true"] .s{opacity:1}
 .item[aria-current="true"] .th::after{border-color:var(--fg)}
+.item.bio{border-top:1px solid var(--border);padding-top:18px;margin-top:4px;grid-column:1/-1}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 
 /* main panel */
 .main{flex:1;height:100%;overflow-y:auto;padding-top:calc(var(--nav-h) + clamp(14px,2vh,24px))}
@@ -110,7 +112,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
   .bar{order:2}
   #details{order:3}
   .side{order:4}
-  .bio{order:5}
   .foot{order:6;grid-template-columns:1fr;gap:6px}
 }
 </style>
@@ -146,14 +147,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
     </div>
 
     <div id="details"></div>
-
-    <section class="row bio">
-      <span class="row-label">Fisherman &amp; Trout</span>
-      <div class="row-content duo">
-        <p>Alex Fischman Cárdenas and Trout Cohen are a writer-director duo who met at a urinal on their first day at NYU. Since then, they've collaborated on narrative and commercial projects that blend surreal imagery with grounded human stories. Their films have been selected as Vimeo Staff Picks four times and screened at Clermont-Ferrand, Sitges, Raindance, AFI Fest, and Sundance twice. Their commercial work has earned nominations from AICP, the Shots Awards, the Young Director Award, and Young Guns 23.</p>
-        <img src="thumbs/about-duo.jpg" alt="Alex Fischman Cárdenas and Trout Cohen seated on a sofa in a dim, wood-panelled room" loading="lazy">
-      </div>
-    </section>
 
     <footer class="foot">
       <span id="contact"></span>
@@ -243,6 +236,14 @@ const FILMS = [
     credits:[["Directed by","Alex Fischman Cárdenas"]] }
 ];
 
+/* The last entry in the sidebar: your bio, opened like a film. */
+const ABOUT = {
+  title:"Fisherman & Trout", sub:"About the directors",
+  thumb:"thumbs/about-thumb.jpg", photo:"thumbs/about-duo.jpg",
+  names:"Alex Fischman Cárdenas & Trout Cohen",
+  bio:"Alex Fischman Cárdenas and Trout Cohen are a writer-director duo who met at a urinal on their first day at NYU. Since then, they've collaborated on narrative and commercial projects that blend surreal imagery with grounded human stories. Their films have been selected as Vimeo Staff Picks four times and screened at Clermont-Ferrand, Sitges, Raindance, AFI Fest, and Sundance twice. Their commercial work has earned nominations from AICP, the Shots Awards, the Young Director Award, and Young Guns 23."
+};
+
 /* ===================================================================== */
 
 {
@@ -269,14 +270,16 @@ const FILMS = [
 
   const films = FILMS.map((f,i) => ({...f, i, no:two(i+1), v:parse(f.link),
     slug:(f.title||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || `film-${i+1}`}));
+  const filmCount = films.length;
+  films.push({...ABOUT, i:filmCount, no:"", bioEntry:true, slug:"about", type:"", year:""});
   let cur = 0;
 
   $("contact").textContent = PAGE.contact;
-  $("count").textContent = two(films.length);
+  $("count").textContent = two(filmCount);
 
   /* sidebar */
   $("list").innerHTML = films.map(f => `
-    <button class="item" data-i="${f.i}">
+    <button class="item${f.bioEntry ? " bio" : ""}" data-i="${f.i}">
       <span class="th">${f.thumb ? `<img src="${esc(f.thumb)}" alt="" style="object-position:${esc(f.pos||"center")}" onerror="this.remove()">` : ""}</span>
       <span class="t"><span class="n">${f.no}</span>${esc(f.title)}</span>
       <span class="s">${esc([f.sub, f.type].filter(Boolean).join(" · "))}</span>
@@ -284,6 +287,7 @@ const FILMS = [
 
   function stage(f, autoplay){
     const box = $("video");
+    if(f.bioEntry){ box.innerHTML = `<img class="still" src="${esc(f.photo)}" alt="${esc(f.names)}">`; return; }
     const img = f.thumb ? `<img src="${esc(f.thumb)}" alt="" style="object-position:${esc(f.pos||"center")}">` : "";
     if(!f.v){
       box.innerHTML = `<div class="poster wait">${img}<span class="lab">Video coming soon</span></div>`;
@@ -304,6 +308,8 @@ const FILMS = [
 
   function details(f){
     const rows = [];
+    if(f.bioEntry) return [["About", `<p>${esc(f.bio)}</p>`], ["Contact", `<p>${esc(PAGE.contact)}</p>`]]
+      .map(([l,c]) => `<section class="row"><span class="row-label">${l}</span><div class="row-content">${c}</div></section>`).join("");
     if(f.about) rows.push(["About", `<p>${esc(f.about)}</p>`]);
     if(f.credits?.length) rows.push(["Credits", `<div class="credits">${f.credits.map(([r,n]) => `<div><span>${esc(r)}</span><span>${esc(n)}</span></div>`).join("")}</div>`]);
     if(f.recognition?.length) rows.push(["Recognition", f.recognition.map(r => `<p>${esc(r)}</p>`).join("")]);
@@ -316,8 +322,8 @@ const FILMS = [
     const f = films[cur];
     stage(f, autoplay);
     $("num").textContent = f.no;
-    $("title").textContent = [f.title, f.sub].filter(Boolean).join(" — ");
-    $("year").textContent = [f.type, f.year].filter(Boolean).join(", ");
+    $("title").textContent = f.bioEntry ? f.names : [f.title, f.sub].filter(Boolean).join(" — ");
+    $("year").textContent = f.bioEntry ? "Directors" : [f.type, f.year].filter(Boolean).join(", ");
     $("details").innerHTML = details(f);
     $("prev").disabled = cur === 0;
     $("next").disabled = cur === films.length-1;
