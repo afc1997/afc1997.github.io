@@ -229,7 +229,7 @@ const FILMS = [
     recognition:["AICP Awards — Nomination, Best New Director","Shots Awards — Nomination, Best New Director"] },
 
   { title:"Pure Leaf", sub:"Change the Game", type:"Commercial", year:"2026",
-    file:"/AFC Full Library/PureLeaf/PureLeaf_ChangeTheGame_30_16x09_Conform005_YT.mp4", link:"",
+    file:"/AFC Full Library/PureLeaf/PureLeaf_ChangeTheGame_30_16x09_Conform005_YT.mp4", link:"https://www.dropbox.com/scl/fi/ocs9bszlgtyr2lpnuaxnx/PureLeaf_ChangeTheGame_30_16x09_Conform005_YT.mp4?rlkey=daavc1rjul5bnoyttujsufnaj&dl=0",
     thumb:"pureleaf-still",
     about:"",
     credits:[["Directed by","Alex Fischman Cárdenas"]] }
@@ -300,11 +300,11 @@ const ABOUT = {
       box.firstElementChild.onclick = () => stage(f, true);
       return;
     }
-    if(f.v.kind === "file"){
+    if(!canEmbed){
+      box.innerHTML = `<div class="poster wait">${img}<span class="lab">Plays at alexfischman.com/tumble-reel</span></div>`;
+    } else if(f.v.kind === "file"){
       box.innerHTML = `<video src="${esc(f.v.src)}" ${f.thumb?`poster="${lg(f.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`;
       box.querySelector("video").onended = () => { if(cur < films.length-1 && films[cur+1].v) go(cur+1); };
-    } else if(!canEmbed){
-      box.innerHTML = `<div class="poster wait">${img}<span class="lab">Plays at alexfischman.com/tumble-reel</span></div>`;
     } else {
       box.innerHTML = `<iframe src="${esc(f.v.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(f.title)}"></iframe>`;
     }
