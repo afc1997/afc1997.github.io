@@ -61,6 +61,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .next{left:calc(100% - var(--gutter));right:0}
 .video{position:relative;width:calc(100% - 2*var(--gutter));margin:0 auto;aspect-ratio:16/9;background:#000;overflow:hidden}
 .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.top{position:absolute;inset:0;z-index:2}
+.video .vf{z-index:1;visibility:hidden}
+.video.live .vf{visibility:visible}
+.video.live .top{pointer-events:none}
 .poster{position:absolute;inset:0;display:block;width:100%;cursor:pointer}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .3s}
 .poster:hover img{opacity:1}
@@ -124,7 +128,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
       <button class="arrow prev" id="prev" aria-label="Previous film">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="video" id="video"></div>
+      <div class="video" id="video"><div class="top" id="top"></div></div>
       <button class="arrow next" id="next" aria-label="Next film">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -215,12 +219,6 @@ const FILMS = [
     about:"A guy with the worst luck in the world has a truly bad day. Despite it all, his Levi's look great.",
     credits:[["Directed by","Fisherman & Trout"],["Cinematography by","Jesse Bronstein"],["Editing by","Ben Schwaeber"],["Production Design by","Sophia Uehara"],["Sound Design","Nico Svetliza"],["VFX","Alfredo Benavides"]] },
 
-  { title:"¡PIKA!", sub:"", type:"Narrative Short", year:"2025",
-    file:"/AFC Full Library/Greatest Hits/¡PIKA! Trailer.mov", link:"https://vimeo.com/1238505828",
-    thumb:"pika-a",
-    about:"A desperate man wakes up with an unbearable itch. Anxious to find a cure, he sets off on a nightmarish odyssey in search of relief.",
-    credits:[["Directed by","Alex Fischman Cárdenas"],["Written by","Trout Cohen"],["Cinematography by","Mika Altskan"],["Production Design by","Renzo Bazan"],["Edit by","Ben Schwaeber"],["Music by","Daniel Brandt, Paulo Gallo"]] },
-
   { title:"T-Mobile", sub:"", type:"Commercial", year:"2022",
     file:"/AFC Full Library/TmobileDC_FinalConform.mp4", link:"https://vimeo.com/769262046",
     thumb:"tmobile-a",
@@ -232,7 +230,13 @@ const FILMS = [
     file:"/AFC Full Library/PureLeaf/PureLeaf_ChangeTheGame_30_16x09_Conform005_YT.mp4", link:"https://www.dropbox.com/scl/fi/ocs9bszlgtyr2lpnuaxnx/PureLeaf_ChangeTheGame_30_16x09_Conform005_YT.mp4?rlkey=daavc1rjul5bnoyttujsufnaj&dl=0",
     thumb:"pureleaf-still",
     about:"",
-    credits:[["Directed by","Alex Fischman Cárdenas"]] }
+    credits:[["Directed by","Alex Fischman Cárdenas"]] },
+
+  { title:"¡PIKA!", sub:"", type:"Narrative Short", year:"2025",
+    file:"/AFC Full Library/Greatest Hits/¡PIKA! Trailer.mov", link:"https://vimeo.com/1238505828",
+    thumb:"pika-a",
+    about:"A desperate man wakes up with an unbearable itch. Anxious to find a cure, he sets off on a nightmarish odyssey in search of relief.",
+    credits:[["Directed by","Alex Fischman Cárdenas"],["Written by","Trout Cohen"],["Cinematography by","Mika Altskan"],["Production Design by","Renzo Bazan"],["Edit by","Ben Schwaeber"],["Music by","Daniel Brandt, Paulo Gallo"]] }
 ];
 
 /* The last entry in the sidebar: your bio, opened like a film. */
@@ -258,7 +262,8 @@ const ABOUT = {
     let m = link.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-z0-9]+))?/i);
     if(m){
       const h = m[2] || (link.match(/[?&]h=([a-z0-9]+)/i)||[])[1] || "";
-      return {kind:"frame", src:`https://player.vimeo.com/video/${m[1]}?autoplay=1&playsinline=1${h?`&h=${h}`:""}&color=ffffff&title=0&byline=0&portrait=0&dnt=1`};
+      return {kind:"vimeo", id:m[1], h,
+        src:`https://player.vimeo.com/video/${m[1]}?playsinline=1${h?`&h=${h}`:""}&color=ffffff&title=0&byline=0&portrait=0&dnt=1`};
     }
     m = link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
     if(m) return {kind:"frame", src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1`};
@@ -287,26 +292,76 @@ const ABOUT = {
       <span class="s">${esc([f.sub, f.type].filter(Boolean).join(" · "))}</span>
     </button>`).join("");
 
+  /* One Vimeo player for the whole page. It is created once (warmed up in the
+     background after load) and each film is swapped in with loadVideo, so
+     switching films doesn't rebuild the player. */
+  let vFrame = null, vReady = null, vId = null, apiP = null;
+  const vimeoApi = () => window.Vimeo ? Promise.resolve() : (apiP ||= new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://player.vimeo.com/api/player.js"; s.async = true; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  }));
+  function vimeo(v){
+    if(!vReady){
+      vFrame = document.createElement("iframe");
+      vFrame.className = "vf";
+      vFrame.allow = "autoplay; fullscreen; picture-in-picture";
+      vFrame.allowFullscreen = true;
+      vFrame.title = "Video player";
+      vFrame.src = v.src;
+      $("video").prepend(vFrame);
+      vId = v.id;
+      vReady = vimeoApi().then(() => {
+        const p = new Vimeo.Player(vFrame);
+        p.on("ended", () => { const nx = films[cur+1]; if(nx && nx.v) go(cur+1); });
+        return p.ready().then(() => p);
+      });
+      vReady.catch(() => { vReady = null; vFrame?.remove(); vFrame = null; });
+    }
+    return vReady;
+  }
+  const pauseVimeo = () => { if(vReady) vReady.then(p => p.pause()).catch(() => {}); };
+
   function stage(f, autoplay){
-    const box = $("video");
-    if(f.bioEntry){ box.innerHTML = `<img class="still" src="${lg(f.photo)}" alt="${esc(f.names)}" decoding="async">`; return; }
+    const top = $("top");
+    $("video").classList.remove("live");
+    top.innerHTML = "";
+    if(f.bioEntry){ pauseVimeo(); top.innerHTML = `<img class="still" src="${lg(f.photo)}" alt="${esc(f.names)}" decoding="async">`; return; }
     const img = f.thumb ? `<img src="${lg(f.thumb)}" alt="" fetchpriority="high" decoding="async" style="object-position:${esc(f.pos||"center")}">` : "";
     if(!f.v){
-      box.innerHTML = `<div class="poster wait">${img}<span class="lab">Video coming soon</span></div>`;
+      pauseVimeo();
+      top.innerHTML = `<div class="poster wait">${img}<span class="lab">Video coming soon</span></div>`;
       return;
     }
     if(!autoplay){
-      box.innerHTML = `<button class="poster" aria-label="Play ${esc(f.title)}">${img}<span class="lab">Play</span></button>`;
-      box.firstElementChild.onclick = () => stage(f, true);
+      pauseVimeo();
+      top.innerHTML = `<button class="poster" aria-label="Play ${esc(f.title)}">${img}<span class="lab">Play</span></button>`;
+      top.firstElementChild.onclick = () => stage(f, true);
       return;
     }
     if(!canEmbed){
-      box.innerHTML = `<div class="poster wait">${img}<span class="lab">Plays at alexfischman.com/tumble-reel</span></div>`;
-    } else if(f.v.kind === "file"){
-      box.innerHTML = `<video src="${esc(f.v.src)}" ${f.thumb?`poster="${lg(f.thumb)}"`:""} controls playsinline autoplay preload="metadata"></video>`;
-      box.querySelector("video").onended = () => { if(cur < films.length-1 && films[cur+1].v) go(cur+1); };
+      top.innerHTML = `<div class="poster wait">${img}<span class="lab">Plays at alexfischman.com/tumble-reel</span></div>`;
+      return;
+    }
+    if(f.v.kind === "vimeo"){
+      $("video").classList.add("live");
+      const v = f.v;
+      vimeo(v).then(p => {
+        if(films[cur] !== f) return;
+        const swap = vId === v.id ? Promise.resolve() : p.loadVideo(v.h ? `https://player.vimeo.com/video/${v.id}?h=${v.h}` : +v.id).then(() => { vId = v.id; });
+        return swap.then(() => films[cur] === f && p.play());
+      }).catch(() => {
+        // API blocked: fall back to a plain embed of this film
+        top.innerHTML = `<iframe src="${esc(v.src)}&autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(f.title)}"></iframe>`;
+      });
+      return;
+    }
+    pauseVimeo();
+    if(f.v.kind === "file"){
+      top.innerHTML = `<video src="${esc(f.v.src)}" ${f.thumb?`poster="${lg(f.thumb)}"`:""} controls playsinline autoplay preload="auto"></video>`;
+      top.querySelector("video").onended = () => { const nx = films[cur+1]; if(nx && nx.v) go(cur+1); };
     } else {
-      box.innerHTML = `<iframe src="${esc(f.v.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(f.title)}"></iframe>`;
+      top.innerHTML = `<iframe src="${esc(f.v.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(f.title)}"></iframe>`;
     }
   }
 
@@ -356,6 +411,18 @@ const ABOUT = {
   // Open on one film with alexfischman.com/tumble-reel#film-slug
   const start = films.findIndex(f => "#"+f.slug === location.hash);
   show(start < 0 ? 0 : start, false);
+
+  // Warm the player in the background so the first Play is instant.
+  const firstVimeo = films.find(f => f.v?.kind === "vimeo");
+  if(canEmbed && firstVimeo){
+    const warm = () => vimeo(films[cur].v?.kind === "vimeo" ? films[cur].v : firstVimeo.v).catch(() => {});
+    addEventListener("load", () => (window.requestIdleCallback || setTimeout)(warm, {timeout:1500}), {once:true});
+  }
+  // Fetch a film's large still as soon as the pointer heads for it.
+  $("list").addEventListener("pointerover", e => {
+    const b = e.target.closest(".item"); if(!b || b.dataset.warm) return;
+    b.dataset.warm = 1; const f = films[+b.dataset.i]; new Image().src = lg(f.photo || f.thumb);
+  });
 }
 </script>
 </body>
