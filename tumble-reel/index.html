@@ -62,14 +62,31 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .video{position:relative;width:calc(100% - 2*var(--gutter));margin:0 auto;aspect-ratio:16/9;background:#000;overflow:hidden}
 .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .top{position:absolute;inset:0;z-index:2}
+.video .vf{z-index:1;visibility:hidden}
+.video.live .vf{visibility:visible}
+.video.live .top{pointer-events:none}
+.video.live .top video{pointer-events:auto}
+.poster{position:absolute;inset:0;display:block;width:100%;cursor:pointer}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .3s}
 .poster:hover img{opacity:1}
 .poster::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.2) 0,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 62%,rgba(0,0,0,.35) 100%)}
 .poster .lab{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:13px;color:#fff;padding:.75em 1.35em;border:1px solid rgba(255,255,255,.85);border-radius:99px;background:rgba(0,0,0,.15);backdrop-filter:blur(4px);white-space:nowrap;transition:background .3s}
 .poster:hover .lab{background:rgba(255,255,255,.12)}
+.poster .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:clamp(52px,5vw,72px);height:clamp(52px,5vw,72px);transition:transform .25s ease}
+.poster .play svg{display:block;width:100%;height:100%;overflow:visible}
+.poster .play circle{fill:rgba(0,0,0,.18);stroke:rgba(255,255,255,.9);stroke-width:1.5}
+.poster .play path{fill:#fff}
+.poster:hover .play{transform:translate(-50%,-50%) scale(1.06)}
 .item .th::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(0,0,0,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M10.5 8.5l7 4.5-7 4.5z' fill='%23fff'/%3E%3C/svg%3E") center/100% no-repeat;opacity:0;transition:opacity .2s}
 .item:hover .th::after{opacity:1}
 .item.bio .th::after{display:none}
+.poster{transition:opacity .45s ease}
+.poster.gone{opacity:0;pointer-events:none}
+.poster.loading .play{opacity:0}
+.top video{z-index:0}
+.top .poster{z-index:1}
+.snd{position:absolute;left:14px;bottom:14px;z-index:3;font-size:13px;color:#fff;padding:.5em 1em;border:1px solid rgba(255,255,255,.85);border-radius:99px;background:rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+.snd:hover{background:rgba(255,255,255,.15)}
 .poster.wait{cursor:default}
 .poster.wait .lab{border-color:rgba(255,255,255,.5);color:rgba(255,255,255,.85)}
 
@@ -261,7 +278,8 @@ const ABOUT = {
     let m = link.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-z0-9]+))?/i);
     if(m){
       const h = m[2] || (link.match(/[?&]h=([a-z0-9]+)/i)||[])[1] || "";
-      return {kind:"vimeo", src:`https://player.vimeo.com/video/${m[1]}?${h?`h=${h}&`:""}playsinline=1&title=0&byline=0&portrait=0&dnt=1`};
+      return {kind:"vimeo", id:m[1], h,
+        src:`https://player.vimeo.com/video/${m[1]}?playsinline=1${h?`&h=${h}`:""}&color=ffffff&title=0&byline=0&portrait=0&dnt=1`};
     }
     m = link.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
     if(m) return {kind:"frame", src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1`};
@@ -290,19 +308,111 @@ const ABOUT = {
       <span class="s">${esc([f.sub, f.type].filter(Boolean).join(" · "))}</span>
     </button>`).join("");
 
-  /* Plain Vimeo embed: Vimeo's own thumbnail, play button and controls.
-     The first film waits for a press; every film picked after that autoplays. */
+  /* One Vimeo player for the whole page. It is created once (warmed up in the
+     background after load) and each film is swapped in with loadVideo, so
+     switching films doesn't rebuild the player. */
+  let vFrame = null, vReady = null, vId = null, apiP = null;
+  const vimeoApi = () => window.Vimeo ? Promise.resolve() : (apiP ||= new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://player.vimeo.com/api/player.js"; s.async = true; s.onload = res; s.onerror = rej;
+    document.head.appendChild(s);
+  }));
+  function vimeo(v){
+    if(!vReady){
+      vFrame = document.createElement("iframe");
+      vFrame.className = "vf";
+      vFrame.allow = "autoplay; fullscreen; picture-in-picture";
+      vFrame.allowFullscreen = true;
+      vFrame.title = "Video player";
+      vFrame.src = v.src;
+      $("video").prepend(vFrame);
+      vId = v.id;
+      vReady = vimeoApi().then(() => {
+        const p = new Vimeo.Player(vFrame);
+        p.on("ended", () => { if(cur < films.length-1) go(cur+1); });
+        // Keep the still up until the film is actually moving, then hand over.
+        p.on("playing", () => { if(films[cur].v?.kind === "vimeo") reveal(); });
+        return p.ready().then(() => p);
+      });
+      vReady.catch(() => { vReady = null; vFrame?.remove(); vFrame = null; });
+    }
+    return vReady;
+  }
+  const pauseVimeo = () => { if(vReady) vReady.then(p => p.pause()).catch(() => {}); };
+  const playIcon = `<span class="play"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 21l18 11-18 11z"/></svg></span>`;
+
+  function reveal(){
+    const box = $("video"); box.classList.add("live");
+    $("top").querySelector(".poster")?.classList.add("gone");
+  }
+  // Browsers only allow sound after the visitor interacts with the page.
+  function soundButton(unmute){
+    $("snd")?.remove();
+    const b = document.createElement("button");
+    b.id = "snd"; b.className = "snd"; b.textContent = "Sound on";
+    b.onclick = () => { unmute(); b.remove(); };
+    $("video").appendChild(b);
+  }
+  // Try with sound; if the browser refuses, play muted and offer "Sound on".
+  function begin(play, mute, unmute, f){
+    return play().catch(() => mute().then(play).then(() => { if(films[cur] === f) soundButton(unmute); }));
+  }
+
   function stage(f, auto){
-    const top = $("top");
-    if(f.bioEntry){ top.innerHTML = `<img class="still" src="${lg(f.photo)}" alt="${esc(f.names)}" decoding="async">`; return; }
-    if(!f.v){ top.innerHTML = `<div class="poster wait">${f.thumb ? `<img src="${lg(f.thumb)}" alt="">` : ""}<span class="lab">Video coming soon</span></div>`; return; }
-    if(!canEmbed){ top.innerHTML = `<div class="poster wait">${f.thumb ? `<img src="${lg(f.thumb)}" alt="">` : ""}<span class="lab">Plays at alexfischman.com/tumble-reel</span></div>`; return; }
-    if(f.v.kind === "file"){
-      top.innerHTML = `<video src="${esc(f.v.src)}" controls playsinline ${auto ? "autoplay" : ""} preload="metadata"></video>`;
+    const top = $("top"), box = $("video");
+    box.classList.remove("live");
+    $("snd")?.remove();
+    top.innerHTML = "";
+    if(f.bioEntry){ pauseVimeo(); top.innerHTML = `<img class="still" src="${lg(f.photo)}" alt="${esc(f.names)}" decoding="async">`; return; }
+    const img = f.thumb ? `<img src="${lg(f.thumb)}" alt="" fetchpriority="high" decoding="async" style="object-position:${esc(f.pos||"center")}">` : "";
+    if(!f.v){
+      pauseVimeo();
+      top.innerHTML = `<div class="poster wait">${img}<span class="lab">Video coming soon</span></div>`;
       return;
     }
-    const src = f.v.src + (auto ? (f.v.src.includes("?") ? "&" : "?") + "autoplay=1" : "");
-    top.innerHTML = `<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="${esc(f.title)}"></iframe>`;
+    if(!canEmbed){
+      top.innerHTML = `<div class="poster wait">${img}<span class="lab">Plays at alexfischman.com/tumble-reel</span></div>`;
+      return;
+    }
+    // The still shows at once; the film fades in over it when it starts.
+    top.innerHTML = `<button class="poster${auto ? " loading" : ""}" aria-label="Play ${esc(f.title)}">${img}${playIcon}</button>`;
+    const poster = top.firstElementChild;
+    // If loading stalls (slow network), bring the play icon back so it can be pressed.
+    setTimeout(() => poster.isConnected && poster.classList.remove("loading"), 5000);
+
+    if(f.v.kind === "vimeo"){
+      const v = f.v;
+      const load = () => vimeo(v).then(p => {
+        if(films[cur] !== f) return;
+        const swap = vId === v.id ? Promise.resolve() : p.loadVideo(v.h ? `https://player.vimeo.com/video/${v.id}?h=${v.h}` : +v.id).then(() => { vId = v.id; });
+        return swap.then(() => films[cur] === f && begin(() => p.setMuted(false).then(() => p.play()), () => p.setMuted(true), () => p.setMuted(false), f));
+      });
+      const fail = () => {
+        if(films[cur] !== f) return;
+        // Player blocked or playback refused: fall back to a plain embed on click.
+        poster.classList.remove("loading");
+        poster.onclick = () => { top.innerHTML = `<iframe src="${esc(v.src)}&autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(f.title)}"></iframe>`; };
+      };
+      poster.onclick = () => { poster.classList.add("loading"); load().catch(fail); };
+      if(auto) load().catch(fail);
+      else vimeo(v).catch(() => {});   // warm the player while the still is up
+      return;
+    }
+
+    pauseVimeo();
+    if(f.v.kind === "file"){
+      const el = document.createElement("video");
+      el.src = f.v.src; el.controls = true; el.playsInline = true; el.preload = "auto";
+      if(f.thumb) el.poster = lg(f.thumb);
+      el.addEventListener("playing", () => { poster.classList.add("gone"); }, {once:true});
+      el.onended = () => { if(cur < films.length-1) go(cur+1); };
+      top.prepend(el);
+      const run = () => begin(() => { el.muted = false; return el.play(); }, () => { el.muted = true; return Promise.resolve(); }, () => { el.muted = false; }, f);
+      poster.onclick = () => { poster.classList.add("loading"); run().catch(() => poster.classList.remove("loading")); };
+      if(auto) run().catch(() => poster.classList.remove("loading"));
+    } else {
+      top.innerHTML = `<iframe src="${esc(f.v.src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(f.title)}"></iframe>`;
+    }
   }
 
   function details(f){
@@ -328,10 +438,12 @@ const ABOUT = {
     document.querySelectorAll(".item").forEach(b => b.setAttribute("aria-current", +b.dataset.i === cur));
     if(innerWidth > 900) document.querySelector(`.item[data-i="${cur}"]`)?.scrollIntoView({block:"nearest"});
     history.replaceState(null, "", "#" + f.slug);
+    const nx = films[cur+1];
+    if(nx) (window.requestIdleCallback || setTimeout)(() => { new Image().src = lg(nx.photo || nx.thumb); });
     document.title = `${f.title} — Tumble | Fisherman & Trout`;
   }
 
-  // Picking a film plays it straight away.
+  // Picking a film (or a film ending) plays the next one straight away.
   function go(i){
     if(i < 0 || i >= films.length) return;
     show(i, true);
@@ -349,8 +461,22 @@ const ABOUT = {
 
   // Open on one film with alexfischman.com/tumble-reel#film-slug
   const start = films.findIndex(f => "#"+f.slug === location.hash);
-  // The first film shows Vimeo's thumbnail and waits for a press.
+  // The first film waits on its still with a play icon.
   show(start < 0 ? 0 : start, false);
+
+  // Warm the player in the background so the first Play is instant.
+  const firstVimeo = films.find(f => f.v?.kind === "vimeo");
+  if(canEmbed && firstVimeo){
+    const warm = () => vimeo(films[cur].v?.kind === "vimeo" ? films[cur].v : firstVimeo.v).catch(() => {});
+    addEventListener("load", () => (window.requestIdleCallback || setTimeout)(warm, {timeout:1500}), {once:true});
+  }
+  // Preload every large still after load, so any film opens instantly.
+  addEventListener("load", () => setTimeout(() => films.forEach(f => { const n = f.photo || f.thumb; if(n) new Image().src = lg(n); }), 300), {once:true});
+  // Fetch a film's large still as soon as the pointer heads for it.
+  $("list").addEventListener("pointerover", e => {
+    const b = e.target.closest(".item"); if(!b || b.dataset.warm) return;
+    b.dataset.warm = 1; const f = films[+b.dataset.i]; new Image().src = lg(f.photo || f.thumb);
+  });
 }
 </script>
 </body>
